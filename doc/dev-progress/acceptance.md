@@ -4,7 +4,7 @@
 
 定义来源：[需求覆盖与验收矩阵](../../prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md)；轮次总览见 [status.md](status.md)。
 
-当前通过：0/42；NOT_RUN=42，PASS=0，FAIL=0，BLOCKED=0。R01 框架已完成且本轮验证 PASS；这些增量证据不满足任一复合主验收的全部条件，主验收保持 NOT_RUN。
+当前通过：0/42；NOT_RUN=42，PASS=0，FAIL=0，BLOCKED=0。R01、R02工程增量均有自动验证记录；这些增量证据不满足任一复合主验收的全部条件，主验收保持 NOT_RUN，人工验收另行确认。
 
 按原验收ID更新实际状态、对应Rxx标记、当日详细日志/独立证据和最近复验信息。所有复合子条件和真实环境证据齐全才可PASS；例行进度更新不修改AGENTS、Readme或计划定义。
 
