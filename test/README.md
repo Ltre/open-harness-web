@@ -1,6 +1,6 @@
 # 测试入口
 
-从open-harness-web项目根运行；源码/配置/fixtures和独立证据放test/，构建产物放dist/。当前用例对应R02，在同一产品实现上覆盖有效的R01布局/主题/路由回归。
+从当前仓库根目录运行；源码/配置/fixtures和独立证据放test/，构建产物放dist/。当前用例对应R02，在同一产品实现上覆盖有效的R01布局/主题/路由回归。
 
 - npm run build：Gateway/契约、成员与后台Vue应用及测试类型检查，输出dist/node、dist/web、dist/admin。
 - npm run test:api：11项Node/tsx用例，通过Fastify请求验证真实初始化/身份、密码哈希、两站Cookie与授权、CSRF/来源、登录限流、logout/轮换/过期/停用、属主/参数校验、SQLite重启/未来Schema阻断及静态深链/私有路径。依赖先构建。

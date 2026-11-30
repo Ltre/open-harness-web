@@ -1,6 +1,6 @@
 # OpenHarnessWeb
 
-OpenHarnessWeb 是 Ltre.tool 中面向家庭 Linux 中央电脑的多用户 AI Harness Web 子项目。家庭成员通过电脑或手机浏览器使用统一工作台，由中央电脑承载 Codex App Server、任务执行、会话数据、文件处理与预览。
+OpenHarnessWeb 是面向家庭 Linux 中央电脑的多用户 AI Harness Web 独立项目。家庭成员通过电脑或手机浏览器使用统一工作台，由中央电脑承载 Codex App Server、任务执行、会话数据、文件处理与预览。
 
 ## 项目目标
 

@@ -6,10 +6,9 @@
 
 已验证Windows、Node24.17.0、npm12.0.2、Chrome158.0.8127.37。使用项目本地依赖；Node内置SQLite3.53.0，无额外原生数据库安装。已有R01开发进程需在原终端Ctrl+C停止后再使用新版启动器，本轮测试没有关闭用户已有服务。
 
-从Ltre.tool根目录进入子项目，在普通交互终端运行：
+在当前仓库根目录的普通交互终端运行：
 
 ```powershell
-cd open-harness-web
 npm ci
 npm run setup
 npm run user:add

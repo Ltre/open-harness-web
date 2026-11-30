@@ -8,7 +8,7 @@
 
 每卡对应一次 90 分钟开发，不是一个必须自动通过的检查点。默认用 10 分钟读现状、55 分钟实现、20 分钟验证、5 分钟交接。每轮同步创建必要增量验证；最后几轮只汇总和复验已存在的测试。
 
-先读项目 [AGENTS.md](../../AGENTS.md)。下列产品代码/报告路径相对于 `open-harness-web/`，仍是拟交付物；AGENTS/Readme 与初始进度索引已建立，不代表已开始 R01。所有获授权执行的轮次都更新 `doc/dev-progress/Rxx.md`、`doc/dev-progress/status.md` 和关联验收项；详细过程写 `doc/dev-log/dev-{YYYYMMDD}.md`，问答写 `prompt/QA-log/QA-{YYYYMMDD}.clog`（用户提问时间/原文、可见分析、正式回答及逐文件增删统计）；需要独立文件的脱敏证据放 `test/evidence/{YYYYMMDD}/Rxx/`，专题报告按轮次追加到每日日志，包含版本、Schema Hash、环境、命令、退出状态及结论。模块内部路径可按实际布局调整，但用户指定的进度、日志、问答、`test/`、`dist/` 固定根目录不可擅自更换；日期用 Asia/Singapore。每轮核对分支，有具体冲突先询问，不自动操作分支或暂存/提交/推送，只交付可复制的 Git title/description。
+先读项目 [AGENTS.md](../../AGENTS.md)。下列产品代码/报告路径相对于当前仓库根目录，描述各轮计划交付物；“未开始”等初始表述不代表当前进度，续作以 `doc/dev-progress/` 的实际记录为准。所有获授权执行的轮次都更新 `doc/dev-progress/Rxx.md`、`doc/dev-progress/status.md` 和关联验收项；详细过程写 `doc/dev-log/dev-{YYYYMMDD}.md`，问答写 `prompt/QA-log/QA-{YYYYMMDD}.clog`（用户提问时间/原文、可见分析、正式回答及逐文件增删统计）；需要独立文件的脱敏证据放 `test/evidence/{YYYYMMDD}/Rxx/`，专题报告按轮次追加到每日日志，包含版本、Schema Hash、环境、命令、退出状态及结论。模块内部路径可按实际布局调整，但用户指定的进度、日志、问答、`test/`、`dist/` 固定根目录不可擅自更换；日期用 Asia/Singapore。每轮核对分支，有具体冲突先询问，不自动操作分支或暂存/提交/推送，只交付可复制的 Git title/description。
 
 前置依赖按功能使用：早期工作台可以在 Linux 准备期间继续做自有测试数据和明确的演示 Adapter；真实原生能力、家庭数据及生产发布严格受门槛约束。未通过时记录 `PARTIAL / BLOCKED_ENV / BLOCKED_TECH` 和测试 `NOT_RUN/FAIL`，只在剩余 50 轮内重排，不悄悄加轮，不删首版硬需求。
 

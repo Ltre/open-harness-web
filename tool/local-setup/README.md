@@ -1,18 +1,12 @@
 # 本机私有环境初始化工具
 
-用于准备 open-harness-web/.local/ 下的私有目录框架和空配置文件。当前初始化远程测试所需的连接资料目录；执行时仅进行本机文件操作。
+用于准备当前仓库 .local/ 下的私有目录框架和空配置文件。当前初始化远程测试所需的连接资料目录；执行时仅进行本机文件操作。
 
 ## 初始化目录和配置模板
 
 需要 Node.js（项目使用 Node 24）、Git。无需 npm install，也不会访问网络。
 
-从 Ltre.tool 根目录运行：
-
-```powershell
-node open-harness-web/tool/local-setup/init-private-config.mjs
-```
-
-从子项目运行：
+从当前仓库根目录运行：
 
 ```powershell
 node tool/local-setup/init-private-config.mjs
@@ -30,12 +24,12 @@ node local-setup/init-private-config.mjs
 node init-private-config.mjs
 ```
 
-目录位置由脚本自身定位到 open-harness-web，不依赖终端当前目录。每台开发电脑运行一次即可，重复运行只补齐缺失项，保留已有配置与内容。
+目录位置由脚本自身定位到当前仓库根目录，不依赖终端当前目录。每台开发电脑运行一次即可，重复运行只补齐缺失项，保留已有配置与内容。
 
 生成目录：
 
 ```text
-open-harness-web/.local/remote-test/
+.local/remote-test/
 ├── ssh-connection.json
 ├── known_hosts
 └── private-output/
