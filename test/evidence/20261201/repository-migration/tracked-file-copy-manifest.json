@@ -1,0 +1,1262 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "5c91b401ac9f02c7ef11d941f42e13467aeef8ad884d9fe366a43dfee05b9e60",
+    "bytes": 112,
+    "action": "copy",
+    "addedLines": 10,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "8783d4a76438cbd99717f55b52a19ecbe5acaabb347b483bae6508c771d7456d",
+    "bytes": 32276,
+    "action": "copy",
+    "addedLines": 262,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "Readme.md",
+    "sha256": "e45eb00cc0681329a68f95a5d63785a3857c92e167c8f2245d85d3ce78073845",
+    "bytes": 1834,
+    "action": "copy",
+    "addedLines": 34,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "fa21da0a40d233d71350b5b77885f439c8def1a83115f243d98e5c6721f33278",
+    "bytes": 115333,
+    "action": "copy",
+    "addedLines": 3415,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "package.json",
+    "sha256": "b49f7458289f9b8b795d5db3ef7ebcb955f949a9d4d6e18b1ab5f903351f70c9",
+    "bytes": 1526,
+    "action": "copy",
+    "addedLines": 45,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "tsconfig.base.json",
+    "sha256": "f0bb84084575f4092e4c1ac340b5e8b7b38742f1b7508652eda67438c37ca30d",
+    "bytes": 213,
+    "action": "copy",
+    "addedLines": 10,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "tsconfig.gateway.json",
+    "sha256": "84aa2635d1d40278afbcced80d381ad5b7b45e26fd0e7cac5bf8f6306ef3f79f",
+    "bytes": 351,
+    "action": "copy",
+    "addedLines": 18,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/index.html",
+    "sha256": "a4695b1d4e2a3a2965971db3bc6fcee37a8921d349438e73c64446790b67b406",
+    "bytes": 281,
+    "action": "copy",
+    "addedLines": 3,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/tsconfig.json",
+    "sha256": "b883798bc7b785b599ba3b182e903e98cff56b7f5f56ccde358f012d710bacae",
+    "bytes": 423,
+    "action": "copy",
+    "addedLines": 23,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/vite.config.ts",
+    "sha256": "1a19113d0fab79b4fa7437e9191bebea837500c8b7df0b7996c8a204a35b21d5",
+    "bytes": 935,
+    "action": "copy",
+    "addedLines": 15,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/src/App.vue",
+    "sha256": "190bb72ade6dcdbdd4da798360467a3f6f1d514ea8e6ba4e17bdb47d373b8ccb",
+    "bytes": 687,
+    "action": "copy",
+    "addedLines": 6,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/src/LoginView.vue",
+    "sha256": "542233b9f5c090bf208ed6d1417fd617a6bc2146180b592eb18b1ded028900cf",
+    "bytes": 2777,
+    "action": "copy",
+    "addedLines": 27,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/src/NotFoundView.vue",
+    "sha256": "86d1d2074c3be5d8c5333b65388e893912a6371a5fb87d3baf9e370c0d2b3415",
+    "bytes": 188,
+    "action": "copy",
+    "addedLines": 1,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/src/SetupView.vue",
+    "sha256": "20a141daa382d90e99a727bb83993c1b2ec0918572ca0b29a8000bd8c6cdcc70",
+    "bytes": 3379,
+    "action": "copy",
+    "addedLines": 31,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/admin/src/main.ts",
+    "sha256": "b6a69ed4f5b748b2db33bb78e498c338f74cd72708d1c8241c196b775cc6bf7d",
+    "bytes": 1168,
+    "action": "copy",
+    "addedLines": 25,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/gateway/src/app.ts",
+    "sha256": "28cd3ef090e6b61bcd507097662ff9498b989c08c94181d654e494edfe0b70ba",
+    "bytes": 12490,
+    "action": "copy",
+    "addedLines": 180,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/gateway/src/index.ts",
+    "sha256": "cfed9f14675e79d11c3522748b79ef3c7be3e9d7fc655af28c052f960c03537f",
+    "bytes": 1415,
+    "action": "copy",
+    "addedLines": 17,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/gateway/src/security.ts",
+    "sha256": "8ebc0da5126ace0e7f6acef2ee465a03be7044850dffcd22df8f7ee1e3d5b324",
+    "bytes": 1358,
+    "action": "copy",
+    "addedLines": 24,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/gateway/src/store.ts",
+    "sha256": "249d89ffcb4bfc606acaca270974c22295a04b8d1e68225e847e427f7094bd80",
+    "bytes": 8538,
+    "action": "copy",
+    "addedLines": 135,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/index.html",
+    "sha256": "15469577bfac0e740ae1287375f11ed75ee4ffc039c22749a69f885803464be1",
+    "bytes": 365,
+    "action": "copy",
+    "addedLines": 13,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/tsconfig.json",
+    "sha256": "2d3a33b368f8e4ef57af6f217ed53e7222c6c6b4e424ea63a180b13be6861b4a",
+    "bytes": 386,
+    "action": "copy",
+    "addedLines": 22,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/vite.config.ts",
+    "sha256": "7b7e7c003f52f7a8f96434dd83fb6ce907c66659b34a0d38a4e5a2424e64c661",
+    "bytes": 965,
+    "action": "copy",
+    "addedLines": 20,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/App.vue",
+    "sha256": "d322777a576066f99dc44a8c1bb7cdb27a1b383b190ff0c1bfdfbef15707445a",
+    "bytes": 483,
+    "action": "copy",
+    "addedLines": 12,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/api.ts",
+    "sha256": "84897a18b85c052186d1ec82c3674dec38b976683e0de55e2b28d4c314dd9e2b",
+    "bytes": 768,
+    "action": "copy",
+    "addedLines": 11,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/main.ts",
+    "sha256": "9b2da42fba4317e471fc0c99b57d4ac38b584f7b721d1f766ff11abd20871e7f",
+    "bytes": 461,
+    "action": "copy",
+    "addedLines": 11,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/router.ts",
+    "sha256": "3f623cca6899b96b3b8c1902b9dc33428e34b8560a111d1312e8276459fd4c4b",
+    "bytes": 872,
+    "action": "copy",
+    "addedLines": 15,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/components/ConnectionStatus.vue",
+    "sha256": "b73355ff1ddd0aba85dce5f56606068d303f6d5998255869f04c56f8810b4e68",
+    "bytes": 861,
+    "action": "copy",
+    "addedLines": 18,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/components/ResourcePanel.vue",
+    "sha256": "af193a60bc83145f54644385127c2704e08f104f95f4c11dde94db692e0fce55",
+    "bytes": 2025,
+    "action": "copy",
+    "addedLines": 24,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/components/SessionSidebar.vue",
+    "sha256": "a9583f54919db00ff261da699e57f75590d93fbb02fe9c1da20dc5a325678de9",
+    "bytes": 2134,
+    "action": "copy",
+    "addedLines": 18,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/stores/platform.ts",
+    "sha256": "b898299dc710d4294bd8f6fafae8e6989d72eef28b11852882165ecb2c24b514",
+    "bytes": 3867,
+    "action": "copy",
+    "addedLines": 63,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/stores/preferences.ts",
+    "sha256": "19b23f0fd727304011fa4e48b7b330f7e8e089651608bf768d773339b7877ad2",
+    "bytes": 598,
+    "action": "copy",
+    "addedLines": 13,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/views/LoginView.vue",
+    "sha256": "75e2f7408528a22981822ffbd8b2254086d5a555c98c7d99866f7790d7072dda",
+    "bytes": 2867,
+    "action": "copy",
+    "addedLines": 30,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/views/NotFoundView.vue",
+    "sha256": "1d8a3d7e6808b3da7705a008473834c80226e6150b4ac32ec0212b814853f320",
+    "bytes": 183,
+    "action": "copy",
+    "addedLines": 1,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "apps/web/src/views/WorkbenchView.vue",
+    "sha256": "3d4fb7774d27fb172b63677084ce5c12024b5b7b842f1ead92cf6b09c7da7da0",
+    "bytes": 5839,
+    "action": "copy",
+    "addedLines": 61,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/development.md",
+    "sha256": "2b1e4e2936cf7504c3344bda3356e1330266a8b125d69ff7601816c526aee457",
+    "bytes": 5202,
+    "action": "copy",
+    "addedLines": 70,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/r02-performance-and-dependencies.md",
+    "sha256": "8feb0c7c54ac11d820e4843702704c33c833867f78f130b39762410ac5af5a55",
+    "bytes": 3712,
+    "action": "copy",
+    "addedLines": 37,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/acceptance/20261130-R02-auto-双站登录与持久会话.md",
+    "sha256": "c1e6db86716a2f06efd107769a3b63a870b429e03eaa8d67e68362e61be93e93",
+    "bytes": 7080,
+    "action": "copy",
+    "addedLines": 53,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/acceptance/20261130-R02-auto-恢复开发全量复验.md",
+    "sha256": "00fa1a42f63f97dff3e9165c3fd07b8ebd4375431a8c7c592fd806e8be650951",
+    "bytes": 6212,
+    "action": "copy",
+    "addedLines": 54,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/acceptance/20261201-tool-auto-私有远程测试初始化.md",
+    "sha256": "03eafdffec894ee490f9ac958e7de2b6fe349261555d26128b1c39203228eabf",
+    "bytes": 4164,
+    "action": "copy",
+    "addedLines": 29,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/acceptance/ReadMe.md",
+    "sha256": "c707eb91a485321add94b0daaf4c47a84d047644ac10003ea9557f58fe654ed3",
+    "bytes": 2178,
+    "action": "copy",
+    "addedLines": 39,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/dev-log/dev-20261130.md",
+    "sha256": "c56fd51ceafcdaf45850666971de88570631e8c0293be3dd50e8c7fd19c06d40",
+    "bytes": 85182,
+    "action": "copy",
+    "addedLines": 1031,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/dev-log/dev-20261201.md",
+    "sha256": "796c2078947a020a7077bd19fa48c008bb71f4effe27764c9985576fd363d98d",
+    "bytes": 6108,
+    "action": "copy",
+    "addedLines": 86,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/dev-progress/R01.md",
+    "sha256": "0c9edc897229e08bea2d947f7735afb228250b8148058e153f953d86ef315b87",
+    "bytes": 15128,
+    "action": "copy",
+    "addedLines": 170,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/dev-progress/R02.md",
+    "sha256": "a07ab63c38daec1112f2d5a49733203733eec0700d2018588a6450d8c80b1d53",
+    "bytes": 14040,
+    "action": "copy",
+    "addedLines": 181,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/dev-progress/ReadMe.md",
+    "sha256": "602c87bc1162836e9372a9f5e93fc9b09ca886c70837657ebd8bf48a90c98a82",
+    "bytes": 1040,
+    "action": "copy",
+    "addedLines": 10,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/dev-progress/acceptance.md",
+    "sha256": "03a72f1b964b1aa9f9b6b3e5b5deedb58c9a1d3bc7b8faaa3a59662ed8bef6bb",
+    "bytes": 9747,
+    "action": "copy",
+    "addedLines": 85,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/dev-progress/status.md",
+    "sha256": "d22da8a7cf97bc41c0c6fa73d3600e345893369fd8e6ac2a1a296018800725ef",
+    "bytes": 8048,
+    "action": "copy",
+    "addedLines": 85,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/tickets/ReadMe.md",
+    "sha256": "151d4d031d14ca363530e23a36aeedd83e1ead59578deeffa41d45c58b8a3ada",
+    "bytes": 2249,
+    "action": "copy",
+    "addedLines": 42,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "doc/tickets/202611/[已处理]0001-双站开发工作台模块加载失败.md",
+    "sha256": "081cff47e52e860df2ab90c7a2fa8e94eb46f14664508b1ab9b69cd97aa19db1",
+    "bytes": 6011,
+    "action": "copy",
+    "addedLines": 59,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "docs/compat/codex/README.md",
+    "sha256": "c6359b44ef0da522c7a298dee876e183b6ed8b818fed0e3c4d76272fb875a546",
+    "bytes": 1195,
+    "action": "copy",
+    "addedLines": 13,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "docs/compat/codex/baseline.json",
+    "sha256": "122a4ff35e58d568f93f0c61e2f1f744fbb32f6ca6def5395f737e18f4044c1c",
+    "bytes": 934,
+    "action": "copy",
+    "addedLines": 36,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "docs/compat/codex/rpc-allowlist.md",
+    "sha256": "d1a33718f2489c78e28127c87311ab39112568f017304fff71d52804c2f5b303",
+    "bytes": 687,
+    "action": "copy",
+    "addedLines": 12,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "docs/compat/codex/security-invariants.md",
+    "sha256": "d76fa0a1e1d82ad674c3fc615d7c8c39c30efd44e615f996640418922baeaaf5",
+    "bytes": 1030,
+    "action": "copy",
+    "addedLines": 11,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "packages/contracts/src/index.ts",
+    "sha256": "cd949f2232b85b6fde5b97e3c64dd3bb06db51f19e8d2f6e97c47d62dafe0d1c",
+    "bytes": 1297,
+    "action": "copy",
+    "addedLines": 23,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "packages/ui/src/client.ts",
+    "sha256": "eb13fb2dccf7ac17cee1d8775b31a754816a4037d071a12d47b8fd6f49a05066",
+    "bytes": 1466,
+    "action": "copy",
+    "addedLines": 29,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "packages/ui/src/setup.ts",
+    "sha256": "8a8c36332c40585b8d1dc7077dc94c04c31f9a57f26e1d18ba431bf4059fadfd",
+    "bytes": 657,
+    "action": "copy",
+    "addedLines": 11,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "packages/ui/src/styles.css",
+    "sha256": "8d9d5e36db683c24f3e73999e289787f58fe4b39be97504061c3aa6adf6f0a1a",
+    "bytes": 18703,
+    "action": "copy",
+    "addedLines": 241,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/prompt-261120.md",
+    "sha256": "534151f3929ae0f3b51e312e0c6a4f73bea817b0d1e5394a239ff48d51d02a54",
+    "bytes": 79833,
+    "action": "copy",
+    "addedLines": 1437,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/QA-log/QA-20261130.clog",
+    "sha256": "e38155e01da8091e3287db156845c9c5b6eb769ac6dfdd2a4634829cee61814c",
+    "bytes": 122917,
+    "action": "copy",
+    "addedLines": 1695,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/QA-log/QA-20261201.clog",
+    "sha256": "bc2a608e3fbd09d74bccfca6c80514a8d0da2d6eac5bbea80c18b25a0e3282ce",
+    "bytes": 10945,
+    "action": "copy",
+    "addedLines": 170,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/idea/master/OpenHarnessWeb-完整需求与技术规范-v1.0.md",
+    "sha256": "08cbb933b3a0912878ddacb97bb8823fba186e4b95988f4e8cd57804e86944e5",
+    "bytes": 105108,
+    "action": "copy",
+    "addedLines": 936,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/idea/master/source/QA-261129.md",
+    "sha256": "9cce955bd5f68e256e172abea6843170dc3ddc7c19079daf7496d250b7d3f9c5",
+    "bytes": 303140,
+    "action": "copy",
+    "addedLines": 5194,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/idea/master/source/Requestment Check 261129 step1.md",
+    "sha256": "a5ea9071504a9890b513c7b597fcabb1052cb893ab921a3e810f283aa893c8e3",
+    "bytes": 56292,
+    "action": "copy",
+    "addedLines": 1750,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/idea/master/source/Requestment Check 261129 step2.md",
+    "sha256": "087071f491715011b7f265338d1ea1107c5b8a4c92874712b302aed3d698a9a8",
+    "bytes": 78811,
+    "action": "copy",
+    "addedLines": 1780,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/idea/master/source/九个 Codex Web 开源项目调查与可借鉴设计-20261130.md",
+    "sha256": "71788c5fc372b75cd3dc46cab1d3524ed0ea62c2395509e6b1026c5a3911fa3f",
+    "bytes": 25350,
+    "action": "copy",
+    "addedLines": 178,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/idea/master/source/总体需求及技术细节规范 v1.0（待核对）.md",
+    "sha256": "bb87e50dcff153c6720ca264b22d595dff4a570deffd4d99507925a6d42f1663",
+    "bytes": 77515,
+    "action": "copy",
+    "addedLines": 746,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md",
+    "sha256": "547145bfe9a5baf3ea2a8a078e4eaab618a5695e2347832aaca79d08e788eb38",
+    "bytes": 21064,
+    "action": "copy",
+    "addedLines": 195,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/OpenHarnessWeb-聊天溯源与引用说明-v1.0.md",
+    "sha256": "78cb1400a9679890ff552b0fb3e8ddb12f763a22f8c275f11f77f13d737066c1",
+    "bytes": 9182,
+    "action": "copy",
+    "addedLines": 97,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md",
+    "sha256": "c08637243579efbbfbfb4b777150d58fc72a413d7c86652bbd1efd3307bc368d",
+    "bytes": 30598,
+    "action": "copy",
+    "addedLines": 239,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md",
+    "sha256": "6968ff04db4c05d8edeacc51d82594de71523e3b67ebb7e00a0110962e017ed2",
+    "bytes": 23837,
+    "action": "copy",
+    "addedLines": 157,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md",
+    "sha256": "49acbce8645c58af7c9c8f045aad51e573bfc886578fc6623a8e0dd7d17ca954",
+    "bytes": 33461,
+    "action": "copy",
+    "addedLines": 226,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/change-requests/20261130-前后台独立域名与后台开发安排.md",
+    "sha256": "0280e33811dd4648b87ce04b17d71b0582af091f32c4aabf28098f64ddf31f3b",
+    "bytes": 4492,
+    "action": "copy",
+    "addedLines": 41,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/change-requests/20261130-提示词资源与变更留档约定.md",
+    "sha256": "d8942e1724164cac6f8d062c9e694ba46e502039a69a39c7d604a96869ecbac2",
+    "bytes": 2446,
+    "action": "copy",
+    "addedLines": 28,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "prompt/routemap/change-requests/20261130-验收明细与工单管理机制.md",
+    "sha256": "f4672796601fa9e7e68770b8946b4b88dc5061dc9c5ee4abd35b5ebecd4f70f8",
+    "bytes": 3111,
+    "action": "copy",
+    "addedLines": 30,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "scripts/dev.mjs",
+    "sha256": "9fb23a08d007e7f28e60f999357cc64347138bf440b05e69e6b1f70b027c76df",
+    "bytes": 1577,
+    "action": "copy",
+    "addedLines": 28,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "scripts/provision.ts",
+    "sha256": "24ed24c60d0b74df25d1ae9d278786a77b561a9134d76b265fe266635c24e3ce",
+    "bytes": 2684,
+    "action": "copy",
+    "addedLines": 42,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "scripts/start.mjs",
+    "sha256": "7bf6271dc326918edbd50d634c1665bc681d789f48fc69bf91d1dc71e256ba6f",
+    "bytes": 1124,
+    "action": "copy",
+    "addedLines": 22,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "scripts/vite.mjs",
+    "sha256": "40eac90e43c51ec9d58df387865059e3af722d5df499ae1eec1eb2d2d97adcac",
+    "bytes": 408,
+    "action": "copy",
+    "addedLines": 7,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/README.md",
+    "sha256": "dd025eac27a8b815ce972c9b15759a436d1e980aae4d3ce2072cd62e4cede86f",
+    "bytes": 2076,
+    "action": "copy",
+    "addedLines": 15,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/playwright.config.ts",
+    "sha256": "a18bdfaa4df3760dbf667d636be80a8b05196ca4de5cccc38e8aa6a4a2855b0e",
+    "bytes": 1179,
+    "action": "copy",
+    "addedLines": 15,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/tsconfig.json",
+    "sha256": "4dde89e3a5c579ff1df313dd8cb786b7a951bac6ab55c5f25f3368a2234b769d",
+    "bytes": 251,
+    "action": "copy",
+    "addedLines": 5,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/contract/gateway.test.ts",
+    "sha256": "bf266b24dffad190039be22391cdfd90362eaf21d81da899054c8397544b8e72",
+    "bytes": 18369,
+    "action": "copy",
+    "addedLines": 241,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/e2e/workbench.spec.ts",
+    "sha256": "ef67849cb862576f87cd880327260324d0bd037ac616e60bd3965021ad82acf5",
+    "bytes": 11710,
+    "action": "copy",
+    "addedLines": 177,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/admin-setup.png",
+    "sha256": "e32f786f49768d0431e83897cebd5a8d7e89e05215f23e2a8d8c70353f69432a",
+    "bytes": 47429,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/attempt-01-browser-report.json",
+    "sha256": "d8a7ac184d076d49bac1fc3990bc49f898a1bec2141b1fcaa6c0477f4a47e4a8",
+    "bytes": 15410,
+    "action": "copy",
+    "addedLines": 388,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/attempt-01-mobile-drawer-error.md",
+    "sha256": "d56d7700b511d65c36509d4b11df0b46eeb682aa1889f4acf3277934fd97e53e",
+    "bytes": 10294,
+    "action": "copy",
+    "addedLines": 204,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/attempt-01-mobile-drawer-trace.zip",
+    "sha256": "77020313c8b7a40ea87610f611d11a96956b2fb4614d7ef6803f5af7e90d9dd7",
+    "bytes": 570848,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/browser-report.json",
+    "sha256": "e65c54338999db26977e48475f4d296d4062ce9ff129498f08cece9258c597cc",
+    "bytes": 10528,
+    "action": "copy",
+    "addedLines": 353,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/build-inventory.json",
+    "sha256": "25c7def00ee86eac05b9a74fbef1af1ab0a4702ce03dc4cbd767ddbb2ae72c82",
+    "bytes": 4747,
+    "action": "copy",
+    "addedLines": 140,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/checks.json",
+    "sha256": "ffb8f27273430be1420e481fb5a3c0d79af27a2a1b0f6e91596736dbab23ce74",
+    "bytes": 2532,
+    "action": "copy",
+    "addedLines": 83,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/dependency-audit.json",
+    "sha256": "6a6841b2880e507553ddd97f4da0514509e6af3bd2c79131fec24164388926e0",
+    "bytes": 365,
+    "action": "copy",
+    "addedLines": 22,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/login-desktop.png",
+    "sha256": "97a03527170948ed69fe00cfa45744c4442e2b678cc2aa380e04ec23fdccef29",
+    "bytes": 47729,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/mobile-navigation.png",
+    "sha256": "3412f2f7961b210cd6ec57033ab1892e5a32eb09c1395a3d1da780860758a092",
+    "bytes": 32045,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/mobile-tasks.png",
+    "sha256": "defa2fd95d2f67b80f92264ef74e485732e0684e0328f926e7ed31b146852f74",
+    "bytes": 22886,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/workbench-dark.png",
+    "sha256": "885d4e2a6a349a18002ecac2606a41b2109d2dbb690bfdb61be4b83e2b63c281",
+    "bytes": 69094,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/workbench-desktop.png",
+    "sha256": "2f0f758b8fa1a044ebdbe97e50571bc57467346174572f60fee7fa0d59c820b0",
+    "bytes": 68932,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R01/workbench-mobile.png",
+    "sha256": "d105cbf4b9b34ff5791205bb47ea53e4d2fee3ea0e17bed952de74a798cace33",
+    "bytes": 34460,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/admin-setup-desktop.png",
+    "sha256": "0eca0fd958cf09ffa7f6e436964372be2be089cbf879e1013b3491583c896b56",
+    "bytes": 44055,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/attempt-01-startup-report.json",
+    "sha256": "38f1baaf3acb8f5c37034aafc9a6df3035df2da6b4a34e1ba3fe024fa21ded27",
+    "bytes": 3056,
+    "action": "copy",
+    "addedLines": 106,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/attempt-03-module-load-error.md",
+    "sha256": "49e84ed659804cd26cde329b6041b9c5cfd103ce40cec304e67891b0e1c83862",
+    "bytes": 12273,
+    "action": "copy",
+    "addedLines": 189,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/attempt-03-module-load-failed.png",
+    "sha256": "6110fa84b5a7a8913eeff6bb6962c2288be321e3eb0187c8724a9402aaf31512",
+    "bytes": 43263,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/attempt-03-module-load-report.json",
+    "sha256": "fd7f5bc9248150add2c4768508ba21fe45d9df17937ecf08a246a32cba6c3360",
+    "bytes": 46633,
+    "action": "copy",
+    "addedLines": 632,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/attempt-04-focused-module-load-report.json",
+    "sha256": "b8e8d812dc8e5f6049142139da5443ba17b0ee3bfe857cdf0ed1cd8db60b002e",
+    "bytes": 9870,
+    "action": "copy",
+    "addedLines": 202,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/browser-report.json",
+    "sha256": "1842aa756a4e6d9b00db6d40180fc09d3f2d48fe9adfd3402a4cadf0f3663797",
+    "bytes": 12785,
+    "action": "copy",
+    "addedLines": 422,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/build-inventory.json",
+    "sha256": "34bcb15fa83cf0e298369fa4e44be2f26f83bfec1bee869d87c25cc3825dae59",
+    "bytes": 7125,
+    "action": "copy",
+    "addedLines": 206,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/cache-fix-focused-pass-report.json",
+    "sha256": "0ab323b929543747882d8eb99e159783f464e0f0fe952c229aca41a1d61d094b",
+    "bytes": 4243,
+    "action": "copy",
+    "addedLines": 152,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/checks.json",
+    "sha256": "9a8b14c01480425807ccb04c4ff26fde0f0f006df82d216f853801c729262350",
+    "bytes": 253,
+    "action": "copy",
+    "addedLines": 9,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/environment.json",
+    "sha256": "8dd1f87d50c19b3123d29a910917592a1cae27e3ee7e80012cff916a8b3ee023",
+    "bytes": 604,
+    "action": "copy",
+    "addedLines": 24,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/member-dark.png",
+    "sha256": "3dfa309b23d5b21d894bd5951643a6d677cc11079e6168d1d54ca1530bc5f292",
+    "bytes": 65322,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/member-mobile-tasks.png",
+    "sha256": "c87b5fe193fc37ec65f0a461c226a9c3168ca5be430671f9d162faa978810392",
+    "bytes": 22865,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/member-mobile.png",
+    "sha256": "4b012cbe8a5f7713daec83168d6faac768eb4bb4e48bf4fd5d8bb467d3ff72e1",
+    "bytes": 34323,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/member-sessions-desktop.png",
+    "sha256": "bdfd8a0a234bcf4de846cedc5ab4c9294a0e9647370d1c1d67b8599e91f51d87",
+    "bytes": 66340,
+    "action": "copy",
+    "addedLines": null,
+    "deletedLines": null,
+    "binary": true,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/module-load-diagnostics.json",
+    "sha256": "9375dd4c9466fbadf50f41631588a596a2bfb3752d1e78f6700fe2fcab420923",
+    "bytes": 638,
+    "action": "copy",
+    "addedLines": 20,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/pause-checks.json",
+    "sha256": "b8a7471e535e0a715ab52327970f6a9d386b72c5f835de1070341410d7c8f77b",
+    "bytes": 1320,
+    "action": "copy",
+    "addedLines": 48,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/pre-audit-browser-report.json",
+    "sha256": "8778c6b429fe77da1f117ce3038c5138fc9e5fd980dd21bb458e00e356baa2fb",
+    "bytes": 12783,
+    "action": "copy",
+    "addedLines": 422,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/pre-fs-restriction-browser-report.json",
+    "sha256": "c704665d47dd774507dc66292521008b64a0e694fe88197fadc9be67593c1489",
+    "bytes": 11723,
+    "action": "copy",
+    "addedLines": 388,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/resume-214239/api-output.txt",
+    "sha256": "a2fdd0355e7905209e96916b7f6bdd648531d6063140dacafe86fbd63e41ef09",
+    "bytes": 1439,
+    "action": "copy",
+    "addedLines": 21,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/resume-214239/baseline-manifest.json",
+    "sha256": "833c83aaac0e4a2f690647716c0568957c63685b6d33aab563cebaceb62a479f",
+    "bytes": 13285,
+    "action": "copy",
+    "addedLines": 385,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/resume-214239/browser-output.txt",
+    "sha256": "c2cf3a79a94b94b022e893d13c48fb41ba7affc4ea054a32386333f3b67bac38",
+    "bytes": 4260,
+    "action": "copy",
+    "addedLines": 49,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/resume-214239/browser-report.json",
+    "sha256": "8ff359f3394058edea2d27f99e4eaec3d525dbf86a809e54b0ea2946c222bf18",
+    "bytes": 12786,
+    "action": "copy",
+    "addedLines": 422,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/evidence/20261130/R02/resume-214239/checks.json",
+    "sha256": "592762d48a1ee72b75dbb865f942acd225ee948cdeb8d4ce6f6b1351e76c40ba",
+    "bytes": 454,
+    "action": "copy",
+    "addedLines": 22,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/fixtures/identities.ts",
+    "sha256": "dd416010b07cf97f186d78382acabdf46113ddff008bba8568adda9fd1f037a4",
+    "bytes": 755,
+    "action": "copy",
+    "addedLines": 13,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "test/helpers/e2e-server.ts",
+    "sha256": "cb370678f25c957094e3b38831614c32a95a521e1bac9d5f5ab50b5601138e85",
+    "bytes": 1911,
+    "action": "copy",
+    "addedLines": 29,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "tool/README.md",
+    "sha256": "5444521bed8107604fe45ac938bc3ef731680d6395db6bebbeb0b9431fc246ff",
+    "bytes": 1109,
+    "action": "copy",
+    "addedLines": 18,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "tool/local-setup/README.md",
+    "sha256": "e420144c807463941860b33ac2a070304237c7a3b687f933e4b385ce486f720e",
+    "bytes": 2741,
+    "action": "copy",
+    "addedLines": 52,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  },
+  {
+    "path": "tool/local-setup/init-private-config.mjs",
+    "sha256": "18fef4f2b072e96a885f61b3e681073ca683fd4835aa18972e528b419921d333",
+    "bytes": 4362,
+    "action": "copy",
+    "addedLines": 102,
+    "deletedLines": 0,
+    "binary": false,
+    "baseline": "empty target working directory before migration"
+  }
+]
