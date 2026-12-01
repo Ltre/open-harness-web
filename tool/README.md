@@ -6,6 +6,7 @@
 
 | 子目录 | 用途 | 使用说明 |
 | --- | --- | --- |
+| linux-master-setup/ | Ubuntu MASTER 账号与私有目录准备草案，默认预演；提权动作待定 | [Linux MASTER 准备说明](linux-master-setup/README.md) |
 | local-setup/ | 准备本机 .local/ 私有目录框架和空配置文件 | [本机私有环境初始化说明](local-setup/README.md) |
 
 ## 组织与使用约定

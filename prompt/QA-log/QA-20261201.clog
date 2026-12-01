@@ -656,3 +656,163 @@ feat: 完成 R03 消息任务闭环与独立双回显
 [收尾]
 未暂存、未提交、未推送、未擅自操作分支。R03工程DONE/PASS，人工PENDING；R04未开始。
 ==================== END DEV-20261201-R03 ====================
+
+==================== MASTER-SETUP-20261201 ====================
+类型：部署讨论／辅助环境准备工具草案；非产品开发轮次。
+原始用户提问/补充发送时间未提供；首次记录2026-12-01T08:41:08+08:00；授权原则补充记录2026-12-01T08:44:47+08:00；整理/正式回答2026-12-01T08:59:36+08:00。clock UTC换算及真实系统时间，Asia/Singapore。
+项目：E:/Workspaces/github/Ltre/open-harness-web；分支dev/2612-s1；起始HEAD 5c0e3e4b26871f4d613b3c862c588531d5100878；起始暂存与工作区空。
+关联：doc/dev-log/dev-20261201.md、doc/acceptance/20261201-MASTER-auto-准备脚本预演.md、prompt/routemap/change-requests/20261201-MASTER准备与部署账号分工.md。
+
+[用户问题与后续补充原文，依序]
+
+[用户1／原始时间未提供]
+你就直接说，等系统开发完整了，部署的时候，到底需要几个基础linux用户，每个linux账号各自的权限是什么，各自有哪些目录权限
+
+系统细节我不清楚，在我看来，部署的时候，可能会提供一个初始的包揽open-harness-web整个系统的linux用户，相当于这个系统依托的超级管理员，但这个linux用户绝不属于linux root组。该linux用户（简称MASTER）负责本系统部署/更新等运维操作、创建web管理后台依托的linux用户（简称MANAGER）、创建web前台全局依托的linux用户（WEB）。MANAGE负责创建web前台用户所需的linux用户（简称customerN）并启动codex相关的实例。总体上，权限和可读写范围从高到低是   MASTER->MANAGER->WEB->customerN。具体怎么划定权限和可读写范围，要讨论。
+
+[用户2／原始时间未提供]
+起始是不是我只要提供一个权限刚刚号够这个系统部署运维和管理子用户的linux用户账号，剩下的就交给各级账号创建就行了？
+
+[用户3／原始时间未提供]
+听取“MASTER 需要获准执行受控的系统安装操作；一个完全没有提权授权的普通账号，无法创建 Linux 子用户”意见
+
+[用户4／原始时间未提供]
+你得告诉我这样的MASTER账号具体要哪些目录和权限，出一个统一的MASTER用户创建脚本和权限配置脚本，这样我才能把这个用户准备好给你测试用
+
+[用户5／原始时间未提供]
+脚本可以不现在确定下来，但接下来几轮开发就要用到MASTER用户，你可以尽早出大体的脚本，不确定的地方留空
+
+[AI思考输出／实际可见过程说明]
+只记录实际可见文本和下面明确标识的可公开决策摘要，不包含隐藏内部推理。各条具体发送时间工具未提供，不伪造；依实际先后顺序保留。
+
+[可见说明1]
+我先对照现有架构，按你说的 MASTER、MANAGER、WEB、customerN 列出账号数量和目录权限，重点核对哪些操作需要系统提权。这次只讨论，不修改实现。
+
+[可见说明2]
+你的命名可以采用，基础数量是 **3 个固定账号，加 N 个成员账号**。需要调整的是权限关系：MANAGER 和 WEB 应各自拥有自己的服务数据，而不是高一级账号自动能读写下级全部目录。
+
+另外，当前两站共用 SQLite。若最终仍共用，两者就都需要访问同一数据库；如果希望数据库也严格隔离，需要另行设计这部分边界。
+
+[可见说明3]
+对，**你起初只需准备一个 MASTER 账号**，其余账号由安装和后台流程创建。
+
+但 MASTER 需要获准执行受控的系统安装操作；一个完全没有提权授权的普通账号，无法创建 Linux 子用户。之后从界面上看是逐级管理，底层的账号创建仍统一由受限 Broker 执行，MANAGER、WEB 和 customerN 不会继承 MASTER 的提权权限。
+
+[可见说明4]
+这条按已确认原则记录：**MASTER 是普通 Linux 账号，不加入 root 组，但须获准执行受控的系统安装操作。**
+
+MANAGER、WEB、customerN 的具体权限和目录范围继续作为草案讨论；本次不据此修改产品实现。
+
+[可见说明5]
+我会做成 Ubuntu 22.04+ 的 MASTER 准备工具，统一完成账号创建、目录初始化和权限配置，并附上你在 VPS 上执行的命令。工具由现有 root/sudo 管理员运行，MASTER 日常保持普通账号，所需系统操作通过明确限定的入口执行。
+
+[可见说明6]
+可以。我会先交付带 `--dry-run` 的脚本，完成已经明确的部分：创建独立 MASTER、准备私有工作目录，以及检查账号和路径。
+
+尚未确定的 sudo/Broker 动作会在配置中留空，并默认不授予权限；目录与提权方案确认后再补齐。这批工具属于环境准备，不推进产品开发轮次。
+
+[可见说明7]
+脚本框架已写好：默认只预演，显式加 `--apply` 才会创建账号和目录；已有同名账号不会被自动接管，密码也不会写入配置。
+
+本机 WSL 没有安装 Linux 发行版，因此这里会验证配置、预演和拒绝路径。真实账号创建及 SSH 登录仍需在目标 Ubuntu 上验证。
+
+[可见说明8]
+16 项测试已通过，覆盖默认不执行、从其他目录运行、非法账号/路径、未定提权配置拒绝，以及公钥输入检查。
+
+草案会准备 MASTER 的 HOME、项目目录、私有配置目录、发布包目录和工具链目录。**受控安装/更新授权与子用户管理入口仍留空**，所以目前还不能把它当成最终部署器；这些权限会在后续 Linux 准备阶段补齐。
+
+[可公开决策摘要]
+本轮从部署账号讨论转为用户授权的辅助脚本草案，非R04/非产品轮次。用户确认MASTER需获准受控系统安装，不能是完全无提权授权的普通账号；随后明确允许先出大体脚本、不确定处留空。将这条原则与未定分工分别记录，未把MASTER→MANAGER→WEB→customerN变成文件权限自动继承。现有SQLite共库意味着将来两个服务UID都需DB/WAL访问，独立数据库边界尚未决定。
+
+选择Python3.10+标准库以便Ubuntu22.04和Windows预演，不安装额外依赖。统一入口与创建账号/权限配置两个分步入口，共用按脚本位置找配置的实现，所有目标Linux目录为固定HOME派生路径。默认dry-run，显式apply只在Ubuntu22.04+ root环境运行。新建独立MASTER使用useradd参数数组，无shell或任意UID/GID/附加组；密码锁定，只私有组；不接管已有未受管用户。root身份状态和锁用于重复运行；HOME及工作目录0700，可选公钥0600。directoryFD+O_NOFOLLOW实现避免路径链接跟随，不递归chown/chmod项目数据；非普通公钥文件非阻塞打开并拒绝；不打印公钥/密码/子进程输出，不生成Python缓存。源工具由主机管理员手动审阅执行，不得把可编辑的这些源码作为NOPASSWD入口。
+
+managerUser/webUser/privilegedHelper为空、sudoActions空数组，当前非空即拒绝，避免把未实现权限误当成已授权。没有写sudoers/装Broker/创建customer或修改sshd/防火墙/主机Node/Codex。当前只够普通MASTER连接准备和用户范围内测试；正式系统安装/更新及子用户管理委托必须后续补齐。样例无IP、密码、私钥，真实配置按用户要求在Git忽略位置或主机管理员私有位置维护。
+
+读取了Readme→AGENTS、实际进度、相关主规范固定路径/矩阵/权限表及compat占位资料；官方参考useradd、sudoers、systemd、Python3.10目录FD文档。部分Ubuntu网页读取超时，改用上游manual/systemd官方文档，不假称已从文档推得目标实测结果。起始WSL查询沙箱拒绝，按工具权限重试确认没有发行版；Git安装含Bash但它不等于Linux账号管理环境。本轮没有访问VPS或读取私有SSH凭据。
+
+
+[操作与测试记录]
+实际验证：Python3.13.15 Windows运行python -B test/tool/master_setup_test.py，初次15项通过，新增公钥FIFO/非阻塞拒绝等后最终16项全部通过；三入口从无关cwd预演，无创建目标目录或调用特权变更；python -B tool/linux-master-setup/prepare-master.py --dry-run输出预期0700目录及sudoGranted=false/brokerInstalled=false；全部新Python文件ast.parse(feature_version=(3,10))通过。证据test/evidence/20261201/master-setup/{checks.json,python-tests.txt,preview.json}。真正Ubuntu useradd、所有权/链接集成和SSH登录NOT_RUN，sudo/Broker委托PENDING_NOT_IMPLEMENTED，人工PENDING。没有产品代码变更，不跑产品构建或回归，不更新3/50轮与0/42主验收。暂存区空，分支/HEAD保持不变，保留用户刚提交的R03成果。
+
+[AI正式回答原文]
+已先做成草案，未确定的权限留空。
+
+- [统一准备脚本](E:/Workspaces/github/Ltre/open-harness-web/tool/linux-master-setup/prepare-master.py)
+- [创建账号脚本](E:/Workspaces/github/Ltre/open-harness-web/tool/linux-master-setup/create-master-user.py) / [配置目录权限脚本](E:/Workspaces/github/Ltre/open-harness-web/tool/linux-master-setup/configure-master-permissions.py)
+- [配置样例及使用说明](E:/Workspaces/github/Ltre/open-harness-web/tool/linux-master-setup/README.md)
+
+默认账号是 `ohw-master`，仅加入自己的私有组。准备以下 MASTER 所有、权限为 **0700** 的目录：
+
+```text
+/home/ohw-master/
+/home/ohw-master/open-harness-web/
+/home/ohw-master/open-harness-web/.local/
+/home/ohw-master/deployment-packages/
+/home/ohw-master/toolchains/
+```
+
+脚本默认只预演；目标 Ubuntu 上由现有管理员显式加 `--apply` 执行。密码不写入文件；可配置公钥，或由管理员交互设置密码，具体命令见说明。
+
+**当前草案只准备普通账号和目录。** 系统安装/更新、创建 MANAGER/WEB/customerN 所需的受限 sudo/Broker 授权仍留空，后续补齐；现在不能宣称 MASTER 已具备完整部署权限。
+
+16 项测试通过；真实 Linux 创建和 SSH 登录尚未验证。产品进度不变。
+
+**Title**
+
+```text
+chore: 添加 Linux MASTER 账号与权限准备脚本草案
+```
+
+**Description**
+
+```text
+- 新增统一准备入口和分步账号创建、目录权限脚本，默认 dry-run；Ubuntu 22.04+ 显式 apply 由现有 root/sudo 管理员执行。
+- 准备独立 MASTER、0700 私有目录及可选 SSH 公钥，拒绝接管已有用户、危险参数与异常路径；不保存密码或私钥。
+- 未定的 MANAGER/WEB、sudo/Broker 动作留空并拒绝擅自启用；当前未授予 MASTER 最终系统安装或子用户管理权限。
+- Windows 上 16 项标准库测试、跨 cwd 预演与 Python 3.10 语法检查通过；Linux 实际创建、目录隔离和 SSH 登录尚未验证。
+- 更新工具索引，保存分工讨论/确认、专题验收、证据、开发日志及完整问答；不推进产品轮次，不改 AGENTS/Readme。
+- 未暂存、提交、推送或操作分支。
+```
+
+[本次已修改文件与增删行数]
+| 动作 | 仓库相对路径 | 新增 | 删除 |
+| --- | --- | ---: | ---: |
+| 新增 | doc/acceptance/20261201-MASTER-auto-准备脚本预演.md | +32 | -0 |
+| 修改/追加 | doc/dev-log/dev-20261201.md | +62 | -0 |
+| 修改/追加 | prompt/QA-log/QA-20261201.clog | +160 | -0 |
+| 新增 | prompt/routemap/change-requests/20261201-MASTER准备与部署账号分工.md | +43 | -0 |
+| 新增 | test/evidence/20261201/master-setup/checks.json | +23 | -0 |
+| 新增 | test/evidence/20261201/master-setup/preview.json | +27 | -0 |
+| 新增 | test/evidence/20261201/master-setup/python-tests.txt | +21 | -0 |
+| 新增 | test/tool/master_setup_test.py | +131 | -0 |
+| 修改/追加 | tool/README.md | +1 | -0 |
+| 新增 | tool/linux-master-setup/README.md | +92 | -0 |
+| 新增 | tool/linux-master-setup/configure-master-permissions.py | +5 | -0 |
+| 新增 | tool/linux-master-setup/create-master-user.py | +5 | -0 |
+| 新增 | tool/linux-master-setup/master-config.example.json | +10 | -0 |
+| 新增 | tool/linux-master-setup/master_setup.py | +344 | -0 |
+| 新增 | tool/linux-master-setup/prepare-master.py | +5 | -0 |
+
+基准：本次开始已跟踪文件快照；其余为本轮新建。包含记录文件自身，排除R03历史产物和私有/缓存/构建目录。旧记录字节前缀保留。
+
+[可复制Git文本]
+**Title**
+
+```text
+chore: 添加 Linux MASTER 账号与权限准备脚本草案
+```
+
+**Description**
+
+```text
+- 新增统一准备入口和分步账号创建、目录权限脚本，默认 dry-run；Ubuntu 22.04+ 显式 apply 由现有 root/sudo 管理员执行。
+- 准备独立 MASTER、0700 私有目录及可选 SSH 公钥，拒绝接管已有用户、危险参数与异常路径；不保存密码或私钥。
+- 未定的 MANAGER/WEB、sudo/Broker 动作留空并拒绝擅自启用；当前未授予 MASTER 最终系统安装或子用户管理权限。
+- Windows 上 16 项标准库测试、跨 cwd 预演与 Python 3.10 语法检查通过；Linux 实际创建、目录隔离和 SSH 登录尚未验证。
+- 更新工具索引，保存分工讨论/确认、专题验收、证据、开发日志及完整问答；不推进产品轮次，不改 AGENTS/Readme。
+- 未暂存、提交、推送或操作分支。
+```
+
+[收尾]
+当前是MASTER辅助准备草案，不推进产品轮次。未暂存、未提交、未推送、未操作分支；没有远程部署或系统权限变更。
+==================== END MASTER-SETUP-20261201 ====================

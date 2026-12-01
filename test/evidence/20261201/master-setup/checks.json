@@ -1,0 +1,23 @@
+{
+  "type": "auxiliary-tool-draft",
+  "recordedAt": "2026-12-01T08:55:48+08:00",
+  "python": "3.13.15",
+  "platform": "win32",
+  "portableTests": 16,
+  "passed": 16,
+  "failed": 0,
+  "python310Grammar": "PASS",
+  "crossCwdPreview": "PASS",
+  "linuxUserCreation": "NOT_RUN",
+  "linuxOwnershipAndLinkIntegration": "NOT_RUN",
+  "sshLogin": "NOT_RUN",
+  "sudoBrokerDelegation": "PENDING_NOT_IMPLEMENTED",
+  "wslDistribution": "NONE",
+  "sourceSha256": {
+    "tool/linux-master-setup/configure-master-permissions.py": "449b7e6389b1776e976fd6ff2936639f3f735803f9c16b5268060f25d92f0b45",
+    "tool/linux-master-setup/create-master-user.py": "2a4c15d418135cdb9f4f8988e7a59bb4013869e908019247706c5ace79c82d7c",
+    "tool/linux-master-setup/master_setup.py": "c29dc39d9de937cb20e868e955ccb0ec476e6cffd97dad79e45e9b69db2d03c6",
+    "tool/linux-master-setup/prepare-master.py": "6b40633ca7b963dd34ebe99f6b9203b080feac5cbb71852c66101b0736b0c022",
+    "test/tool/master_setup_test.py": "22dd0a0984093418e2cbcac65c5e5a7d496c97ccb4257a6a59f82259e2676ccd"
+  }
+}

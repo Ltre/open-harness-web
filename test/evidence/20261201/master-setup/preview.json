@@ -1,0 +1,27 @@
+{
+  "mode": "dry-run",
+  "action": "prepare",
+  "masterUser": "ohw-master",
+  "home": "/home/ohw-master",
+  "workspace": "/home/ohw-master/open-harness-web",
+  "privateDirectories": [
+    "/home/ohw-master",
+    "/home/ohw-master/open-harness-web",
+    "/home/ohw-master/open-harness-web/.local",
+    "/home/ohw-master/deployment-packages",
+    "/home/ohw-master/toolchains"
+  ],
+  "directoryMode": "0700",
+  "newSshFileMode": "0600",
+  "accountPassword": "locked at creation; operator may run passwd separately",
+  "sshPublicKeyProvided": false,
+  "sudoGranted": false,
+  "brokerInstalled": false,
+  "pending": [
+    "system installation/update delegation",
+    "MANAGER/WEB identities and data boundaries",
+    "customerN creation/lifecycle delegation",
+    "final service configuration"
+  ],
+  "note": "This draft prepares an ordinary account only; system-level deployment/user management is not authorized yet."
+}

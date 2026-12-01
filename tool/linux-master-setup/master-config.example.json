@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "masterUser": "ohw-master",
+  "workspaceName": "open-harness-web",
+  "sshPublicKeyFile": "",
+  "managerUser": "",
+  "webUser": "",
+  "privilegedHelper": "",
+  "sudoActions": []
+}

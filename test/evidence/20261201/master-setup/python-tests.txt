@@ -1,0 +1,21 @@
+test_all_entrypoints_default_preview_from_unrelated_cwd (__main__.MasterSetupTests.test_all_entrypoints_default_preview_from_unrelated_cwd) ... ok
+test_apply_fails_before_mutation_on_non_linux (__main__.MasterSetupTests.test_apply_fails_before_mutation_on_non_linux) ... ok
+test_default_config_and_exact_directory_scope (__main__.MasterSetupTests.test_default_config_and_exact_directory_scope) ... ok
+test_incomplete_or_unsupported_config_rejected (__main__.MasterSetupTests.test_incomplete_or_unsupported_config_rejected) ... ok
+test_invalid_optional_key_stops_before_account_creation (__main__.MasterSetupTests.test_invalid_optional_key_stops_before_account_creation) ... ok
+test_key_options_private_keys_and_multiline_rejected (__main__.MasterSetupTests.test_key_options_private_keys_and_multiline_rejected) ... ok
+test_nonregular_key_source_is_nonblocking_and_rejected_before_read (__main__.MasterSetupTests.test_nonregular_key_source_is_nonblocking_and_rejected_before_read) ... ok
+test_preview_never_calls_privileged_mutations (__main__.MasterSetupTests.test_preview_never_calls_privileged_mutations) ... ok
+test_privileged_or_mismatched_existing_identity_rejected (__main__.MasterSetupTests.test_privileged_or_mismatched_existing_identity_rejected) ... ok
+test_public_key_canonicalizes_without_installing_comments (__main__.MasterSetupTests.test_public_key_canonicalizes_without_installing_comments) ... ok
+test_public_key_path_must_be_linux_absolute (__main__.MasterSetupTests.test_public_key_path_must_be_linux_absolute) ... ok
+test_reserved_and_injected_names_rejected (__main__.MasterSetupTests.test_reserved_and_injected_names_rejected) ... ok
+test_undecided_authority_never_silently_applied (__main__.MasterSetupTests.test_undecided_authority_never_silently_applied) ... ok
+test_unknown_config_cannot_add_hidden_privileges (__main__.MasterSetupTests.test_unknown_config_cannot_add_hidden_privileges) ... ok
+test_useradd_argv_has_no_extra_groups_or_command_string (__main__.MasterSetupTests.test_useradd_argv_has_no_extra_groups_or_command_string) ... ok
+test_workspace_traversal_rejected (__main__.MasterSetupTests.test_workspace_traversal_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.209s
+
+OK
