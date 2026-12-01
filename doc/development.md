@@ -1,10 +1,10 @@
 # 本地开发、初始化与双站启动
 
-当前交付与验收范围见 [R02](dev-progress/R02.md)。本轮已接真实Web身份和持久会话；真实Codex、消息/文件及完整后台仍待后续实现。
+当前工程交付范围见 [R03](dev-progress/R03.md)。已实现 Web 身份、持久会话、平台消息与任务、开发演示增量及两个独立回显；真实 Codex、文件能力和完整后台按后续计划推进。工程自动验证不代替人工验收或 Linux 安全验收。
 
 ## 环境和账号初始化
 
-已验证Windows、Node24.17.0、npm12.0.2、Chrome158.0.8127.37。使用项目本地依赖；Node内置SQLite3.53.0，无额外原生数据库安装。已有R01开发进程需在原终端Ctrl+C停止后再使用新版启动器，本轮测试没有关闭用户已有服务。
+已验证 Windows 11、Node 24.17.0、npm 12.0.2、Chrome 158.0.8127.37；Node 内置 SQLite 3.53.0。使用项目本地依赖，不修改官方 Codex 或全局 Node/npm。
 
 在当前仓库根目录的普通交互终端运行：
 
@@ -15,24 +15,56 @@ npm run user:add
 npm run dev
 ```
 
-已有本地依赖时不必重复npm ci。setup只允许首次初始化，交互输入管理员用户名、两次密码和全局客户端名称；user:add在初始化后创建普通Web成员。本轮没有注册入口、默认账号或默认密码，测试身份只由test/中的隔离测试启动器创建，正常启动不会载入它们。
+已有依赖时无需重复 npm ci。setup 只允许首次初始化，交互输入管理员用户名、两次密码和全局客户端名称；user:add 创建普通 **Web 成员**，目前不会创建 Linux 用户。没有注册入口、默认账号或默认密码，正常启动不导入测试身份。
 
-密码至少12位，不接受命令行/环境变量传入，输入不回显；终端恢复正常后才提交账号。需支持TTY/raw mode；受限终端若拒绝恢复输入模式，使用普通交互终端重试，不把密码写进脚本/日志。用户名为3～32位字母/数字/下划线/短横线，按小写保存。
+密码至少 12 位，不接受命令行或环境变量传入，输入不回显；需要支持 TTY/raw mode 的普通交互终端。用户名为 3～32 位字母、数字、下划线或短横线，按小写保存。不要把密码写入脚本或日志。
 
 - 成员前台：http://127.0.0.1:5173。
 - 管理后台：http://127.0.0.1:5175。
-- Gateway分别监听127.0.0.1:4310、127.0.0.1:4315；开发服务器代理本站API并保留Host，浏览器只使用本站业务API。
-- Ctrl+C停止本次启动的前后台进程。后端改动需重启，两个前端支持HMR。
+- 两个 Gateway 监听回环地址 4310、4315；开发服务器代理本站 HTTP 和 WebSocket，并保留公开 Host/Origin。
+- Ctrl+C 停止本次启动的服务；后端改动需重启，前端支持 HMR。旧版开发进程请在原终端自行停止，不自动关闭其他进程。
 
-管理员可以分别在两站登录，但必须各自登录；普通成员不能进入后台。管理后台目前可读取/保存客户端名称，含版本冲突反馈；原生账号尚未连接，因此全局首次原生登录锁名/双确认解锁仍待R13。
+两站独立登录，普通成员不能进入后台。当前后台可保存客户端名称、处理修订冲突；原生账号首次登录锁名和双确认解锁仍待 R13。
 
-## 本地数据与会话
+## R03 消息与双回显操作
 
-默认数据库为平台自己的 `.local/platform.sqlite`，使用SQLite WAL、事务和唯一约束。数据库存密码scrypt哈希、服务端Web登录记录、会话元数据、设置和最小审计；不存原生Codex凭据。认证Cookie中的随机令牌仅保存哈希，CSRF令牌由本站登录会话绑定，不写浏览器localStorage。
+npm run dev 默认启用明确标识的 development-demo Adapter，仍使用真实 Web 登录。它只按输入产生确定性分段文本和工具状态样本，不调用 Codex、不执行命令、不读取文件；页面持续显示未连接真实 Codex。
 
-登录后可新建、列出和打开自己的Web会话，刷新/重启后仍保留，显示“待连接Codex”。此时尚未创建原生Thread或成员HOME目录。当前列表返回最近100条，所有记录仍持久保存；完整会话导航/检索及管理后续补齐。退出、过期或账号停用后旧Cookie不能继续调用业务API。
+1. 登录成员前台，新建或打开自己的会话，输入消息后点击发送，或按 Ctrl+Enter。
+2. 右侧“任务”（手机通过“文件与任务”抽屉）可见排队、运行、完成、中断或取消状态；排队和运行任务可取消。
+3. 默认“原生回显”展示平台结构化消息；手动切到“日志回显”读取该会话实际写入的 log.md。当前为演示结构，原生 Thread/turn 等字段为空。
+4. 刷新仍保留消息和任务；切换会话会清空旧订阅及旧画面。断线后重新订阅游标，缺口由快照/补传恢复；过期登录会返回登录流程。
+5. 生成过程中仍可发送插话，当前按新任务排队，不会 steer 当前回复；日志在接续回复处标明任务归属。取消后保留已生成片段；服务重启把未完成演示任务记为失败，不擅自重新执行。已完成历史继续保留。
 
-成员站点没有后台页面/管理API，后台不承载成员工作台；两站构建分别输出dist/web、dist/admin。开发文件服务只允许本站源码、共享packages和node_modules，不能下载数据库、测试目录、维护脚本或另一应用源码。开发布局预览已移除，浏览器偏好不能代替登录。
+输入最多 4000 字符，每会话最多 8 个待执行任务，全局最多 128；演示运行最多 4 个会话并行，同会话串行。这是 R03 开发调度边界，正式配额/持久领取/租约和资源控制仍在 R14 等轮次。
+
+界面显示最近 200 条消息和最多 200 个任务；更早数据保留在数据库，完整分页/虚拟化后续实现。日志以 UTF-8 字节游标分块读取，页面保留最近约 100 万字符；完整文件留在服务端。界面只按文本展示，不执行用户 HTML/SVG。
+
+禁用演示（PowerShell）：
+
+```powershell
+$env:OHW_DEMO_ENABLED='0'
+npm run dev
+```
+
+重新启用设为 '1' 或移除此变量再启动。关闭驱动后消息写入返回 503；不会静默切换到真实 Codex。生产启动检测到 OHW_DEMO_ENABLED=1 会直接失败，包括构建后的 Gateway 入口。
+
+## 本地数据及迁移
+
+默认数据库为 .local/platform.sqlite，SQLite WAL + FULL 同步；保存密码 scrypt 哈希、登录会话、Web 会话、设置及平台消息/任务/事件，不存原生 Codex 凭据。Cookie 随机令牌仅存哈希，CSRF 绑定本站登录，浏览器 localStorage 不保存令牌。
+
+R03 将数据库 user_version 从 1 事务迁移到 2，增加 conversation_tasks/messages/events，保留 R02 身份、设置、登录和会话；未知更高版本拒绝启动。首次升级前，先停止服务并备份平台数据，不在运行中的 WAL 数据上随意复制单个主库。
+
+独立演示数据位于数据库同级 session-data/{webSessionId}/：
+
+```text
+log.md
+events/000001.jsonl
+```
+
+这些是平台开发数据，尚未初始化 Linux 成员 HOME、正式 sessionN 或原生 Thread。事件先事务落 SQLite，独立 JSONL/log.md 同步后才发送实时通知；日志接口等待文件同步并读取真实文件。启动按持久事件重建演示日志；手工改动日志不属于受支持的编辑流程。日志轮转、高水位及完整崩溃注入在后续轮次完善。
+
+默认 .local 和测试 test/.runtime 均被忽略，勿把含身份/聊天数据的数据库提交到 Git。更换 OHW_DB_PATH 到其他目录时，部署者负责权限、备份和忽略配置。
 
 ## 配置与构建
 
@@ -41,18 +73,17 @@ npm run build
 npm start
 ```
 
-build先检查Gateway/契约、两个Vue应用与测试类型，再输出dist/node、dist/web和dist/admin及source map。start启动两个只监听回环地址的生产Gateway，默认本机4310和4315；生产Cookie始终Secure，正式登录应经HTTPS反向代理，不把本机HTTP构建检查当生产TLS验收。
-
-可设置以下环境变量，前后台公开origin必须不同：
+build 包含全部类型检查，输出 dist/node、dist/web、dist/admin 及 source map。start 以 production 模式启动回环地址双 Gateway，演示驱动必须关闭。生产 Cookie 始终 Secure，正式登录需要 HTTPS 反向代理。
 
 | 变量 | 默认 / 含义 |
 | --- | --- |
-| OHW_DB_PATH | .local/platform.sqlite，两个Gateway共用同一个平台数据库；与Codex状态分开 |
-| OHW_PORT / OHW_ADMIN_PORT | 4310 / 4315，后台API监听端口 |
+| OHW_DB_PATH | .local/platform.sqlite，双 Gateway 共用平台数据库 |
+| OHW_PORT / OHW_ADMIN_PORT | 4310 / 4315 |
 | OHW_WEB_PORT / OHW_ADMIN_WEB_PORT | 5173 / 5175，开发前端端口 |
-| OHW_MEMBER_ORIGIN / OHW_ADMIN_ORIGIN | 开发时对应上述前端地址；生产时配置两个不同HTTPS域名 |
+| OHW_MEMBER_ORIGIN / OHW_ADMIN_ORIGIN | 开发时对应前端地址；生产为两个不同 HTTPS 域名 |
+| OHW_DEMO_ENABLED | 开发启动器默认 1；直接启动 Gateway 默认关闭；生产禁止 1 |
 
-例如生产配置可用https://app.example.com和https://admin.example.com作为占位，真实域名由部署者指定。后端逐请求核对配置Host及写请求Origin/CSRF，不信任任意X-Forwarded-Host或客户端角色；代理需保留公开Host/Origin，不能把成员站点的后台路径转到管理服务。生产会话为Host限定的Secure/HttpOnly/SameSite=Strict Cookie，无父域共享Cookie。正式DNS/证书/HTTPS代理的实际部署与复验在R46，本轮没有操作这些配置。
+例如生产地址可分别为 https://app.example.com 与 https://admin.example.com。代理须保留公开 Host/Origin，支持 WebSocket Upgrade，不把后台路径转到成员服务。本站接口逐次验证身份、属主、写请求 Origin/CSRF；Cookie 不共享父域。生产 DNS/TLS 及 Linux 部署仍未执行，不把 localhost 两端口测试当正式双域名验收。
 
 ## 验证和接续
 
@@ -64,6 +95,6 @@ $env:OHW_BROWSER_CHANNEL='chrome'
 npm run test:e2e
 ```
 
-浏览器测试使用独立数据库和端口：开发成员/后台5174/5176、Gateway4312/4314，以及构建版HTTP测试站点4311/4313；不复用或关闭用户服务。构建版浏览器用test模式检查真实构建产物与身份，生产Secure Cookie另有API契约检查，不能冒充生产TLS验证。证据见 [R02目录](../test/evidence/20261130/R02/checks.json)，测试入口见 [test/README](../test/README.md)。
+浏览器使用隔离数据：开发成员/后台 5174/5176、Gateway 4312/4314，构建版 HTTP test 模式 4311/4313；不复用用户服务。测试仅使用明确 fixture，网络 trace 关闭。证据与详细结果见 [R03 验收](acceptance/20261201-R03-auto-消息任务与独立双回显.md)及 [测试入口](../test/README.md)。
 
-R03将沿用这套身份/会话和双应用，接消息、任务及两个独立回显的数据源；不能恢复未登录预览或将后台回装成员应用。全局原生基线仍为[PENDING_VERIFICATION](../docs/compat/codex/baseline.json)。
+下一轮按授权执行 R04 基础网盘，复用身份、会话及工作台；真实 Codex 在 R05 前置检查通过后的 R06 接入。[原生兼容基线](../docs/compat/codex/baseline.json)仍为 PENDING_VERIFICATION。

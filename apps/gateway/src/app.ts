@@ -1,5 +1,6 @@
 import Fastify, { LogController, type FastifyReply, type FastifyRequest } from 'fastify'
 import staticFiles from '@fastify/static'
+import { conversationRoutes } from './conversation-routes.js'
 import { randomUUID } from 'node:crypto'
 import { PlatformStore, type Identity } from './store.js'
 import { hashPassword, safeEqual, verifyPassword } from './security.js'
@@ -14,6 +15,9 @@ export interface AppOptions {
   webRoot?: string
   logger?: boolean
   preview?: boolean
+  demoEnabled?: boolean
+  dataDir?: string
+  demoStepMs?: number
 }
 let activePasswordChecks = 0
 const userSchema = { type: 'object', additionalProperties: false, required: ['id', 'username', 'role'], properties: {
@@ -38,6 +42,8 @@ function cookieValue(header: string | undefined, name: string) {
 }
 export async function buildApp(options: AppOptions = {}) {
   const mode = options.mode ?? 'production', site = options.site ?? 'member'
+  const demo = options.demoEnabled ?? false
+  if (mode === 'production' && demo) throw new Error('Development demo is forbidden in production')
   if (options.preview) throw new Error('Unauthenticated workbench preview has been removed')
   const origin = options.origin ?? 'http://127.0.0.1:4310'
   const parsedOrigin = new URL(origin)
@@ -98,6 +104,7 @@ export async function buildApp(options: AppOptions = {}) {
     reply.header('Cache-Control', 'no-store')
     reply.header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
   })
+  const hub = await conversationRoutes(app,store,{ member:site==='member',demo,dataDir:options.dataDir,stepMs:options.demoStepMs,origin,cookieName },identities,requireUser,cookieValue)
   app.get('/health', { schema: { response: { 200: objectBody({
     status: { const: 'ok' }, service: { const: 'open-harness-web' }, version: { type: 'string' }, timestamp: { type: 'string', format: 'date-time' },
   }) } } }, async (): Promise<HealthResponse> => ({ status: 'ok', service: 'open-harness-web', version: '0.2.0', timestamp: new Date().toISOString() }))
@@ -105,15 +112,17 @@ export async function buildApp(options: AppOptions = {}) {
     site: { enum: ['member', 'admin'] }, authentication: { enum: ['setup_required', 'anonymous', 'authenticated'] },
     user: { anyOf: [userSchema, { type: 'null' }] }, csrfToken: { type: ['string', 'null'] },
     native: objectBody({ connected: { const: false }, baselineStatus: { const: 'PENDING_VERIFICATION' } }),
+    execution: objectBody({ driver:{enum:['development-demo','none']},demoEnabled:{type:'boolean'} }),
     capabilities: objectBody({ login: { type: 'boolean' }, sessions: { type: 'boolean' }, administration: { type: 'boolean' },
-      messaging: { const: false }, files: { const: false }, tasks: { const: false } }),
+      messaging: { type: 'boolean' }, files: { const: false }, tasks: { type: 'boolean' } }),
   }) } } }, async (request): Promise<BootstrapResponse> => {
     const actor = identities.get(request), initialized = store.isInitialized()
     return { site, authentication: actor ? 'authenticated' : initialized ? 'anonymous' : 'setup_required',
       user: actor?.user ?? null, csrfToken: actor?.csrf ?? null,
       native: { connected: false, baselineStatus: 'PENDING_VERIFICATION' },
+      execution:{driver:demo && site==='member' ? 'development-demo' : 'none',demoEnabled:demo && site==='member'},
       capabilities: { login: initialized, sessions: Boolean(actor) && site === 'member', administration: Boolean(actor) && site === 'admin',
-        messaging: false, files: false, tasks: false } }
+        messaging: Boolean(actor) && site==='member' && demo, files: false, tasks: Boolean(actor) && site==='member' && demo } }
   })
   app.post<{ Body: { username: string; password: string } }>('/api/v1/auth/login', {
     schema: { body: objectBody({ username: { type: 'string', pattern: '^[a-zA-Z0-9_-]{3,32}$' }, password: { type: 'string', minLength: 1, maxLength: 128 } }),
@@ -133,6 +142,8 @@ export async function buildApp(options: AppOptions = {}) {
     if (!valid || !user || user.status !== 'active' || (site === 'admin' && user.role !== 'admin')) {
       return fail(reply, 401, 'INVALID_CREDENTIALS', '用户名或密码不正确。')
     }
+    const previousActor = identities.get(request)
+    if (previousActor) hub.disconnect(previousActor.tokenDigest)
     store.revoke(cookieValue(request.headers.cookie, cookieName), site)
     store.loginSucceeded(site, username)
     const login = store.createLogin(user.id, site)
@@ -140,6 +151,8 @@ export async function buildApp(options: AppOptions = {}) {
     return { user: store.publicUser(user), csrfToken: login.csrf }
   })
   app.post('/api/v1/auth/logout', { preHandler: requireUser, schema: { body: objectBody({}) } }, async (request, reply) => {
+    const actor = identities.get(request)
+    if (actor) hub.disconnect(actor.tokenDigest)
     store.revoke(cookieValue(request.headers.cookie, cookieName), site)
     reply.header('Set-Cookie', cookie('', 0))
     return reply.code(204).send()

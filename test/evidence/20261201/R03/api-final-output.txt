@@ -1,0 +1,31 @@
+✔ R03 sends through authenticated demo driver, persists monotonic events and truthful native fields (1617.4962ms)
+✔ message retry is idempotent and schema, origin, CSRF and ownership reject forged requests (1078.664ms)
+✔ queue is visible, bounded and cancellable with no additional deltas after cancel (2404.3682ms)
+✔ separate sessions retain distinct histories, including another member session (2279.4345ms)
+✔ log endpoint reads the independent file with valid byte offsets and escaped Markdown (2242.0116ms)
+✔ UTF-8 log paging never splits multibyte characters (2049.7095ms)
+✔ SQLite and log recovery retain completed messages and fail abandoned tasks explicitly (713.0654ms)
+✔ production refuses demo and disabled demo rejects task creation without writing messages (2187.109ms)
+✔ WebSocket requires same-origin login, replays exact session seq and closes on logout (2137.2624ms)
+✔ a real schema-1 database migrates additively without changing R02 identities, sessions or settings (41.7743ms)
+✔ WebSocket rejects malformed/future subscriptions and rechecks expired or disabled identities (3633.8776ms)
+✔ interjected user input and resumed assistant deltas keep explicit task attribution in the log (1896.7429ms)
+✔ R02 public health and setup state are real and never create default identities (359.7635ms)
+✔ passwords have independent salts, strong verification and never echo in login responses (2552.7508ms)
+✔ authenticated create/list/open persists two native-pending sessions and rejects owner/UID injection (2216.7289ms)
+✔ other members and renamed/copied cookies cannot read sessions or gain admin identity (3941.7833ms)
+✔ Host, exact Origin and CSRF gates reject cross-site mutation, missing/forged tokens and arbitrary RPC (2100.2336ms)
+✔ logout, rotation, expiry and disabled accounts invalidate server-side sessions (3737.4859ms)
+✔ admin initialization is one-time, settings persist with revision/lock protection and production cookies are host-only (3251.4992ms)
+✔ persistent login limits survive reopening; wrong passwords never create cookies (4361.6032ms)
+✔ SQLite WAL data and auth survive full store/app restart; future schema is never silently downgraded (2201.4824ms)
+✔ both built sites have working deep links and never expose the other program, missing assets, sources or DB (1364.0181ms)
+✔ malformed/oversized requests and schema errors are sanitized and baseline remains unverified (1314.9034ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28324.9115

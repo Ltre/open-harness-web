@@ -18,7 +18,7 @@ const targets = [
   { args: ['scripts/vite.mjs'], site: 'admin' },
 ]
 for (const target of targets) {
-  const child = spawn(process.execPath, target.args, { cwd: root, stdio: 'inherit', env: { ...process.env, NODE_ENV: 'development', OHW_SITE: target.site, OHW_WORKBENCH_PREVIEW: '0' } })
+  const child = spawn(process.execPath, target.args, { cwd: root, stdio: 'inherit', env: { ...process.env, NODE_ENV: 'development', OHW_DEMO_ENABLED: process.env.OHW_DEMO_ENABLED ?? '1', OHW_SITE: target.site, OHW_WORKBENCH_PREVIEW: '0' } })
   children.push(child)
   child.on('error', () => stop(1))
   child.on('exit', (code, signal) => { if (!stopping) stop(code ?? (signal ? 1 : 0)) })

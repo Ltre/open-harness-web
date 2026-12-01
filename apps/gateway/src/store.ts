@@ -15,7 +15,7 @@ export class PlatformStore {
       const fd = openSync(filename, 'a', 0o600); closeSync(fd)
     }
     this.db = new DatabaseSync(filename)
-    if (Number(this.db.prepare('PRAGMA user_version').get()?.user_version) > 1) { this.db.close(); throw new Error('UNSUPPORTED_DATABASE_VERSION') }
+    if (Number(this.db.prepare('PRAGMA user_version').get()?.user_version) > 2) { this.db.close(); throw new Error('UNSUPPORTED_DATABASE_VERSION') }
     this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL;')
     this.db.exec(`
       BEGIN IMMEDIATE;
@@ -41,7 +41,25 @@ export class PlatformStore {
       CREATE TABLE IF NOT EXISTS audit_events (
         id TEXT PRIMARY KEY, actor_id TEXT, action TEXT NOT NULL, object_id TEXT, created_at TEXT NOT NULL
       );
-      PRAGMA user_version=1;
+
+      CREATE TABLE IF NOT EXISTS conversation_tasks (
+        id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id),
+        client_key TEXT NOT NULL, user_message_id TEXT NOT NULL, assistant_message_id TEXT NOT NULL,
+        state TEXT NOT NULL CHECK(state IN ('queued','running','completed','failed','cancelled')),
+        error_code TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(session_id,client_key)
+      );
+      CREATE INDEX IF NOT EXISTS conversation_task_session ON conversation_tasks(session_id,state);
+      CREATE TABLE IF NOT EXISTS conversation_messages (
+        id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id),
+        task_id TEXT NOT NULL REFERENCES conversation_tasks(id), role TEXT NOT NULL CHECK(role IN ('user','assistant')),
+        content TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS conversation_message_session ON conversation_messages(session_id);
+      CREATE TABLE IF NOT EXISTS conversation_events (
+        session_id TEXT NOT NULL REFERENCES sessions(id), seq INTEGER NOT NULL, event_json TEXT NOT NULL,
+        PRIMARY KEY(session_id,seq)
+      );
+      PRAGMA user_version=2;
       COMMIT;
     `)
   }

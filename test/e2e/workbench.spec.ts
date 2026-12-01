@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fixturePassword } from '../fixtures/identities.js'
 const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).replaceAll('-', '')
-const evidence = resolve(`test/evidence/${date}/R02`)
+const evidence = resolve(`test/evidence/${date}/R03`)
 
 test.beforeEach(async ({ page }, testInfo) => {
   const failures: Array<{ path: string; status?: number; error?: string; body?: string }> = []
@@ -73,15 +73,15 @@ test('desktop creates two persistent sessions, opens them and keeps selection af
     ids.push(new URL(page.url()).searchParams.get('session')!)
   }
   expect(ids[0]).not.toBe(ids[1])
-  await expect(page.getByText('会话已保存 · 等待连接真实 Codex')).toBeVisible()
-  await expect(page.getByRole('button', { name: '发送尚未接通' })).toBeDisabled()
+  await expect(page.getByText('会话已保存 · 开发演示，未连接真实 Codex')).toBeVisible()
+  await expect(page.getByRole('button', { name: '发送消息' })).toBeDisabled()
   await page.reload(); await expect(entries).toHaveCount(before + 2)
   expect(new URL(page.url()).searchParams.get('session')).toBe(ids[1])
   await capture(page, 'member-sessions-desktop')
   await page.getByRole('button', { name: '退出登录', exact: true }).click(); await expect(page).toHaveURL(/\/login$/)
   await memberLogin(page); await expect(entries).toHaveCount(before + 2)
   await entries.filter({ has: page.locator('small', { hasText: '待连接 Codex' }) }).first().click()
-  await expect(page.getByText('会话已保存 · 等待连接真实 Codex')).toBeVisible()
+  await expect(page.getByText('会话已保存 · 开发演示，未连接真实 Codex')).toBeVisible()
   expect(errors).toEqual([])
 })
 
@@ -101,7 +101,7 @@ test('phone session navigation and file/task drawers work with real saved sessio
   const nav = page.getByRole('dialog', { name: '会话导航', exact: true }); await expect(nav).toBeVisible()
   await nav.getByRole('button', { name: '新建会话', exact: true }).click()
   await expect(nav).toBeHidden()
-  await expect(page.getByText('会话已保存 · 等待连接真实 Codex')).toBeVisible()
+  await expect(page.getByText('会话已保存 · 开发演示，未连接真实 Codex')).toBeVisible()
   await capture(page, 'member-mobile')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('button', { name: '打开文件与任务' }).click()
@@ -141,7 +141,7 @@ test('logout invalidates the old cookie and another user cannot open a saved ses
   expect(denied.status()).toBe(401)
   await memberLogin(page, 'bob'); await page.goto(privateUrl)
   await expect(page.getByRole('alert')).toContainText('会话不存在或不可访问')
-  await expect(page.getByText('会话已保存 · 等待连接真实 Codex')).toBeHidden()
+  await expect(page.getByText('会话已保存 · 开发演示，未连接真实 Codex')).toBeHidden()
 })
 
 test('health failure and retry show current availability instead of stale online status', async ({ page }) => {
@@ -155,7 +155,8 @@ test('health failure and retry show current availability instead of stale online
 test('built member/admin programs both support login, saved data and deep-link refresh', async ({ page }) => {
   await memberLogin(page, 'alice', 'http://127.0.0.1:4311')
   await page.getByRole('button', { name: '新建会话', exact: true }).click(); await expect(page).toHaveURL(/session=/)
-  await page.reload(); await expect(page.getByText('会话已保存 · 等待连接真实 Codex')).toBeVisible()
+  await page.reload(); await expect(page.getByText('会话已保存 · 开发演示，未连接真实 Codex')).toBeVisible()
+  await page.getByLabel('消息',{exact:true}).fill('built demo');await page.getByRole('button',{name:'发送消息',exact:true}).click();await expect(page.locator('.chat-message.assistant header')).toContainText('已保存')
   expect((await page.request.get('http://127.0.0.1:4311/admin/setup')).status()).toBe(404)
   await adminLogin(page, 'http://127.0.0.1:4313')
   await page.reload(); await expect(page.getByRole('heading', { name: '让工作台准备就绪' })).toBeVisible()
@@ -164,14 +165,100 @@ test('built member/admin programs both support login, saved data and deep-link r
 
 test('development servers deny private data and the other application source tree', async ({ request }) => {
   for (const [base, paths] of [
-    ['http://127.0.0.1:5174', ['test/.runtime/R02/dev-canary.txt', 'apps/admin/src/SetupView.vue', 'scripts/provision.ts']],
-    ['http://127.0.0.1:5176', ['test/.runtime/R02/dev-canary.txt', 'apps/web/src/views/WorkbenchView.vue']],
+    ['http://127.0.0.1:5174', ['test/.runtime/R03/dev-canary.txt', 'apps/admin/src/SetupView.vue', 'scripts/provision.ts']],
+    ['http://127.0.0.1:5176', ['test/.runtime/R03/dev-canary.txt', 'apps/web/src/views/WorkbenchView.vue']],
   ] as const) {
     for (const path of paths) {
       const url = base + '/@fs/' + resolve(path).replaceAll('\\\\', '/')
       const response = await request.get(url)
       expect(response.status()).toBe(403)
-      expect(await response.text()).not.toContain('R02-private-development-canary')
+      expect(await response.text()).not.toContain('R03-private-development-canary')
     }
   }
+})
+
+test('R03 sends real demo messages, preserves refresh history and reads a separate log',async({page})=>{
+  await page.setViewportSize({width:1440,height:960});await memberLogin(page)
+  await page.getByRole('button',{name:'新建会话',exact:true}).click();await expect(page).toHaveURL(/session=/)
+  const original=page.url(),text='R03 浏览器验证 <img src=x onerror=alert(1)> 😀'
+  await page.getByLabel('消息',{exact:true}).fill(text);await page.getByRole('button',{name:'发送消息',exact:true}).click()
+  await expect(page.locator('.chat-message.user')).toContainText(text)
+  await expect(page.locator('.chat-message.assistant')).toContainText('开发演示回复')
+  await expect(page.locator('.chat-message.assistant header')).toContainText('已保存')
+  await expect(page.locator('.chat-message img')).toHaveCount(0)
+  await expect(page.getByText('实时',{exact:false})).toBeVisible()
+  await capture(page,'r03-native-desktop')
+  await page.getByRole('tab',{name:/任务/}).click();await expect(page.locator('.task-card')).toHaveCount(1)
+  await expect(page.locator('.task-card')).toContainText('已完成')
+  await capture(page,'r03-tasks-completed')
+  await page.getByRole('tab',{name:'日志回显'}).click()
+  await expect(page.getByLabel('会话日志',{exact:true})).toContainText('R03 浏览器验证')
+  await expect(page.getByLabel('会话日志',{exact:true})).toContainText('演示工具状态')
+  await capture(page,'r03-independent-log')
+  await page.reload();await expect(page.getByRole('tab',{name:'原生回显'})).toHaveAttribute('aria-selected','true')
+  await expect(page.locator('.chat-message')).toHaveCount(2);await expect(page.locator('.chat-message.user')).toContainText(text)
+  await page.getByRole('button',{name:'新建会话',exact:true}).click()
+  await expect(page).not.toHaveURL(original);await expect(page.locator('.chat-message')).toHaveCount(0)
+  await page.goto(original);await expect(page.locator('.chat-message')).toHaveCount(2)
+})
+test('R03 shows queued/running tasks and cancels the queued turn without fabricating a reply',async({page})=>{
+  await page.setViewportSize({width:1440,height:960});await memberLogin(page)
+  await page.getByRole('button',{name:'新建会话',exact:true}).click();await expect(page).toHaveURL(/session=/)
+  await page.getByLabel('消息',{exact:true}).fill('较长的演示消息。'.repeat(30));await page.getByRole('button',{name:'发送消息',exact:true}).click()
+  await expect(page.getByLabel('消息',{exact:true})).toHaveValue('')
+  await page.getByLabel('消息',{exact:true}).fill('这个任务应在队列中取消');await page.getByRole('button',{name:'发送消息',exact:true}).click()
+  await page.getByRole('tab',{name:/任务/}).click()
+  await expect(page.locator('[data-task-state="queued"]')).toHaveCount(1)
+  await capture(page,'r03-visible-queue')
+  await page.locator('[data-task-state="queued"]').getByRole('button',{name:'取消任务 2'}).click()
+  await expect(page.locator('[data-task-state="cancelled"]')).toHaveCount(1)
+  await expect(page.locator('.chat-message.assistant').last()).toContainText('已取消')
+  await expect(page.locator('.chat-message.assistant').first()).toContainText('已保存')
+  await page.reload();await page.getByRole('tab',{name:/任务/}).click()
+  await expect(page.locator('[data-task-state="cancelled"]')).toHaveCount(1)
+})
+test('R03 reconnects after offline interruption with ordered nonduplicated history',async({page,context})=>{
+  await memberLogin(page);await page.getByRole('button',{name:'新建会话',exact:true}).click();await expect(page).toHaveURL(/session=/)
+  await page.getByLabel('消息',{exact:true}).fill('断线补传演示。'.repeat(30));await page.getByRole('button',{name:'发送消息',exact:true}).click()
+  await expect(page.locator('.chat-message.assistant')).toContainText('开发演示')
+  await context.setOffline(true);await page.waitForTimeout(1400);await context.setOffline(false)
+  await expect(page.locator('.chat-message.assistant header')).toContainText('已保存')
+  await expect(page.locator('.chat-message')).toHaveCount(2)
+  const content=await page.locator('.chat-message.assistant .message-text').innerText()
+  expect(content.match(/开发演示回复/g)).toHaveLength(1)
+  await page.reload();await expect(page.locator('.chat-message.assistant .message-text')).toHaveText(content)
+})
+test('R03 mobile message and task panel remain readable without horizontal overflow',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await memberLogin(page,'bob')
+  await page.getByRole('button',{name:'打开会话导航'}).click()
+  await page.getByRole('dialog',{name:'会话导航',exact:true}).getByRole('button',{name:'新建会话',exact:true}).click()
+  await expect(page.getByRole('dialog',{name:'会话导航',exact:true})).toBeHidden()
+  await page.getByLabel('消息',{exact:true}).fill('mobile-long-word-'.repeat(20))
+  await page.getByRole('button',{name:'发送消息',exact:true}).click()
+  await expect(page.locator('.chat-message.assistant header')).toContainText('已保存')
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  await capture(page,'r03-mobile-messages')
+  await page.getByRole('button',{name:'打开文件与任务'}).click()
+  const panel=page.getByRole('dialog',{name:'文件与任务',exact:true})
+  await panel.getByRole('tab',{name:/任务/}).click();await expect(panel.locator('.task-card')).toContainText('已完成')
+  await capture(page,'r03-mobile-completed-task')
+})
+
+test('R03 recovers a stale independent-log cursor and retains both turns exactly once',async({page})=>{
+  await memberLogin(page);await page.getByRole('button',{name:'新建会话',exact:true}).click();await expect(page).toHaveURL(/session=/)
+  await page.getByLabel('消息',{exact:true}).fill('cursor-first-unique');await page.getByRole('button',{name:'发送消息',exact:true}).click()
+  await expect(page.locator('.chat-message.assistant header')).toContainText('已保存')
+  await page.getByRole('tab',{name:'日志回显'}).click();await expect(page.getByLabel('会话日志',{exact:true})).toContainText('cursor-first-unique')
+  let rejected=false
+  await page.route('**/log?offsetBytes=*',async route=>{
+    if(!rejected&&Number(new URL(route.request().url()).searchParams.get('offsetBytes'))>0){
+      rejected=true;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:{code:'LOG_OFFSET_INVALID',message:'日志位置已失效，请从头读取。'}})})
+    }else await route.continue()
+  })
+  await page.getByLabel('消息',{exact:true}).fill('cursor-second-unique');await page.getByRole('button',{name:'发送消息',exact:true}).click()
+  await expect.poll(()=>rejected).toBe(true)
+  await expect(page.getByLabel('会话日志',{exact:true})).toContainText('cursor-second-unique')
+  await expect(page.getByLabel('会话日志',{exact:true})).toContainText('演示任务：completed')
+  const log=await page.getByLabel('会话日志',{exact:true}).innerText()
+  expect(log.match(/## 用户/g)).toHaveLength(2)
 })

@@ -239,3 +239,28 @@ h1,h2,h3,p { margin: 0; }
 .admin-topbar .p-button { font-size: 11px; }
 .setup-card form > .p-button { margin-top: 18px; }
 @media (max-width: 759px) { .admin-topbar { display: block; } .admin-user { margin-top: 16px; } }
+
+.conversation-display.populated { align-items: flex-start; }
+.conversation-content { width: min(100%, 800px); min-width: 0; }
+.conversation-content .welcome { margin: auto; }
+.message-list { display: grid; gap: 18px; }
+.chat-message { min-width: 0; padding: 17px 19px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.chat-message.assistant { border-color: transparent; background: transparent; }
+.chat-message header { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.chat-message header strong { color: var(--text); font-weight: 550; }
+.message-text, .session-log { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 13px; line-height: 1.9; }
+.session-log { margin: 12px 0; padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.history-note, .tool-events { font-size: 10px; line-height: 1.9; color: var(--muted); margin-bottom: 12px; }
+.tool-events { padding: 14px 19px; border-top: 1px solid var(--border); margin-top: 18px; }
+.tool-events span { display: block; }
+.message-input:not(:disabled) { color: var(--text); }
+.send-button:not(:disabled) { color: var(--canvas); background: var(--accent); }
+.resource-body { overflow: auto; min-height: 0; }
+.task-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+.task-card { padding: 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
+.task-card > div { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; }
+.task-card p { margin-top: 8px; font-size: 9px; color: var(--muted); line-height: 1.8; overflow-wrap: anywhere; }
+.task-card .text-button { margin-top: 10px; color: var(--text); }
+.task-state { color: var(--muted); font-size: 10px; }
+.task-state.running, .task-state.completed { color: var(--accent); }
+@media (max-width:759px) { .chat-message { padding: 13px 10px; } .message-text, .session-log { font-size: 12px; } .session-log { padding: 12px; } }

@@ -4,9 +4,9 @@ import { spawn } from 'node:child_process'
 import { PlatformStore } from '../../apps/gateway/src/store.js'
 import { buildApp } from '../../apps/gateway/src/app.js'
 import { seedIdentities } from '../fixtures/identities.js'
-await mkdir('test/.runtime/R02', { recursive: true })
-await writeFile('test/.runtime/R02/dev-canary.txt', 'R02-private-development-canary')
-const folder = await mkdtemp(resolve('test/.runtime/R02/e2e-')), dbPath = resolve(folder, 'platform.sqlite')
+await mkdir('test/.runtime/R03', { recursive: true })
+await writeFile('test/.runtime/R03/dev-canary.txt', 'R03-private-development-canary')
+const folder = await mkdtemp(resolve('test/.runtime/R03/e2e-')), dbPath = resolve(folder, 'platform.sqlite')
 const store = new PlatformStore(dbPath)
 await seedIdentities(store)
 const kind = process.argv[2]
@@ -21,7 +21,7 @@ if (kind === 'dev') {
   child.on('exit', code => { process.exitCode = code ?? 1 })
 } else {
   // Real built assets + real persisted auth. HTTP test mode is not a production TLS proof.
-  const member = await buildApp({ mode: 'test', site: 'member', origin: 'http://127.0.0.1:4311', store, webRoot: resolve('dist/web') })
+  const member = await buildApp({ mode: 'test', demoEnabled:true, site: 'member', origin: 'http://127.0.0.1:4311', store, webRoot: resolve('dist/web') })
   const admin = await buildApp({ mode: 'test', site: 'admin', origin: 'http://127.0.0.1:4313', store, webRoot: resolve('dist/admin') })
   await member.listen({ host: '127.0.0.1', port: 4311 }); await admin.listen({ host: '127.0.0.1', port: 4313 })
   async function stop() { await member.close(); await admin.close(); store.close() }

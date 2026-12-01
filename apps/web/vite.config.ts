@@ -11,7 +11,7 @@ export default defineConfig({
   server: {
     host: '127.0.0.1', port: Number(process.env.OHW_WEB_PORT ?? 5173), strictPort: true,
     fs: { allow: ['.', '../../packages', '../../node_modules'].map(path => fileURLToPath(new URL(path, import.meta.url))) },
-    proxy: Object.fromEntries(['/health', '/api'].map(path => [path, { target: `http://127.0.0.1:${gatewayPort}`, changeOrigin: false }])),
+    proxy: Object.fromEntries(['/health', '/api'].map(path => [path, { target: `http://127.0.0.1:${gatewayPort}`, changeOrigin: false, ws: true }])),
   },
   build: {
     outDir: fileURLToPath(new URL('../../dist/web', import.meta.url)), emptyOutDir: true,

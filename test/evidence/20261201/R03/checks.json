@@ -1,0 +1,80 @@
+{
+  "round": "R03",
+  "implementation": "DONE",
+  "engineeringAcceptance": "PASS",
+  "manualAcceptance": "PENDING",
+  "recordedAt": "2026-12-01T08:18:03+08:00",
+  "start": "2026-12-01T07:33:18+08:00",
+  "head": "993c828cd4ac33322a31a6da5b6b960af3eb5be8",
+  "branch": "dev/2612-s1",
+  "scope": "Authenticated platform development-demo messaging only; no native Codex or Linux execution",
+  "environment": {
+    "os": "Windows 11",
+    "node": "24.17.0",
+    "npm": "12.0.2",
+    "sqlite": "3.53.0",
+    "chrome": "158.0.8127.37",
+    "ws": "8.23.1",
+    "typesWs": "8.18.2"
+  },
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "evidence": "build-final-output.txt"
+  },
+  "api": {
+    "command": "npm run test:api",
+    "exitCode": 0,
+    "passed": 23,
+    "failed": 0,
+    "evidence": "api-final-output.txt"
+  },
+  "browser": {
+    "command": "OHW_BROWSER_CHANNEL=chrome npm run test:e2e (PowerShell env assignment)",
+    "exitCode": 0,
+    "passed": 14,
+    "failed": 0,
+    "stats": {
+      "startTime": "2026-12-01T00:13:36.138Z",
+      "duration": 56851.308999999994,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "evidence": "browser-report.json"
+  },
+  "history": [
+    {
+      "apiPassed": 20,
+      "browserPassed": 13,
+      "evidence": "browser-initial-report.json",
+      "note": "Initial API 20/20 preserved in tool result and daily log; no raw output file for that initial command."
+    },
+    {
+      "evidence": "api-output.txt",
+      "result": "interrupted",
+      "reason": "Test fixture used ISO text in integer expiry column; fixed to 0 and added socket-test timeout."
+    },
+    {
+      "evidence": "api-attempt2-output.txt",
+      "passed": 21,
+      "failed": 1,
+      "reason": "Independent-file comparison sampled disk before final asynchronous log flush; fixed test durability barrier."
+    },
+    {
+      "apiPassed": 22,
+      "evidence": "api-before-interjection-output.txt",
+      "browserPassed": 14,
+      "browserEvidence": "browser-before-interjection-report.json",
+      "note": "Before interjection attribution fix; final 23/14 results supersede."
+    }
+  ],
+  "nativeBaseline": "PENDING_VERIFICATION",
+  "nativeSchemaSha256": null,
+  "linuxSecurity": "NOT_RUN",
+  "productionDnsTls": "NOT_RUN",
+  "manual": "PENDING",
+  "sourceManifest": "tested-source-sha256.json",
+  "review": "Desktop native/queue/log and mobile message/task screenshots inspected; no hidden reasoning logged."
+}

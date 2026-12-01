@@ -442,3 +442,217 @@ docs(open-harness-web): 核对开发进度并修正汇总说明
 [收尾]
 轮次与验收状态不变，未开始R03，未暂存、提交、推送或操作分支。
 ==================== END AUDIT-20261201-DEVELOPMENT-PROGRESS ====================
+
+==================== DEV-20261201-R03 ====================
+类型：产品开发；轮次R03（后续权限问题为讨论补充，未另增轮次）。
+原始用户提问时间未提供。首次记录2026-12-01T07:33:18+08:00；收尾/正式答复记录2026-12-01T08:18:03+08:00；clock UTC及系统真实时间，Asia/Singapore。
+项目：独立仓库E:/Workspaces/github/Ltre/open-harness-web；分支dev/2612-s1；起始HEAD 993c828cd4ac33322a31a6da5b6b960af3eb5be8。
+关联：doc/dev-progress/R03.md、doc/dev-log/dev-20261201.md、doc/acceptance/20261201-R03-auto-消息任务与独立双回显.md。
+
+[用户问题原文]
+继续下一轮开发
+
+[后续补充1：权限讨论]
+原始发送时间未提供；早期首录时刻未在可访问上下文保留，此处以收尾真实时间补充归档，不冒充提问时间。
+插句话，这个系统不管是前台还是后台，以及worker进程，应该不用硬性要求用root组权限吧？我在考虑是否需要开普通linux用户用来运行codex-cli。
+可以允许安装这个系统时临时使用root组的权限
+
+你怎么看？
+
+[AI实际可见答复1／commentary原文]
+应该为 Codex 建立普通 Linux 用户，主要服务也按普通用户运行，这与现行方案一致：
+
+- 前后台 Gateway 使用专用服务账号；Web 管理员只是应用角色，不获得 Linux root 权限。
+- Codex App Server 使用对应成员的普通 UID，独立 `HOME/CODEX_HOME`，不授予 sudo 或 root 组成员资格。
+- Worker 以受限身份运行，并继续验证会话级沙盒边界；普通 UID 本身不能证明同一用户的两个会话已隔离。
+- 安装阶段可以由 root 或 sudo 安装服务、建立账号和设置权限。
+
+有一点需要区分：**如果后台运行时仍要创建 Linux 用户、调整目录归属或启动其他 UID 的服务，安装时的一次提权不能替代这些运行时操作。** 现行设计保留一个只接受固定管理动作的最小特权 Broker，承担这部分职责，Web 和 Codex 不以 root 运行。
+
+另外，加入 root 组与以 root 用户运行不同；Linux 特权主要涉及有效 UID 和 capabilities。[Linux 权限说明](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+
+我会继续按现行方案推进 R03，不在本轮扩大 Linux 权限或部署范围。
+
+[后续补充2：具体最小权限]
+原始发送时间未提供；首次记录2026-12-01T07:53:56+08:00。
+题外话：系统部署时的初始化以及后续管理员创建linux用户的操作，到底要基于怎样的linux用户权限，才能刚好满足需求？
+
+等下你有空了再回答
+
+[AI实际可见答复2／commentary原文]
+刚好满足需求的权限分工应是：**安装由运维账号通过 `sudo` 完成；日常 Web、Worker 和 Codex 使用普通账号；后续创建 Linux 用户由最小特权 Broker 代办。** 这与需求规范第 7.2 节一致。
+
+| 身份或进程 | 所需权限 |
+| --- | --- |
+| 安装者 | 临时取得 root 权限，安装依赖、创建服务账号、写入 systemd 单元、设置目录和 Socket 权限；安装结束后退出提权环境 |
+| 前后台 Web 服务 | 专用普通服务账号，无 sudo，无全体成员 HOME 的读取权限 |
+| Web 管理员 | 应用内的管理角色；浏览器登录不获得 Linux root 身份，也不需要保存 sudo 密码 |
+| 特权 Broker | 由 root 启动的独立本机服务，仅接受固定的账号初始化、权限设置和服务生命周期动作 |
+| 每位成员的 Codex 与 Worker | 对应普通 UID、独立 HOME/CODEX_HOME，无 sudo；Worker 另加会话隔离 |
+
+**“安装时临时提权”与“日后后台自动创建系统用户”需要分别处理。** 创建用户会修改系统账号文件及目录归属，所以后者仍需要一个受控特权入口。按当前设计保留 Broker；若彻底取消运行时特权组件，新增 Linux 用户就必须交给运维人员手动完成。[Ubuntu useradd 说明](https://manpages.ubuntu.com/manpages/noble/man8/useradd.8.html)
+
+Broker 应只接受诸如“为这个已授权平台用户创建受管账号”的请求，由它决定 UID、目录和固定服务模板。不能让网页传入任意命令、任意 UID、任意目录或 systemd 单元内容。其程序、配置和服务文件由 root 持有，普通服务账号不可改写；本机 Socket 限定调用身份，并再次核验动作授权。[systemd Socket 权限配置](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html)
+
+新建成员账号可以锁定密码、不配置 SSH 登录、使用 `nologin`，仍由 systemd 的 `User=` 以该 UID 直接启动 Codex。它需要的是进程身份和自己的数据目录，并不需要交互式 Linux 登录。[systemd 执行身份配置](https://manpages.ubuntu.com/manpages/jammy/man5/systemd.exec.5.html)
+
+因此，现在可以准备普通 Linux 测试用户。具体 capabilities、命名空间和 systemd 限制要在目标 Ubuntu 上实测后收紧；目前不能承诺一份静态权限清单已足够运行 Codex 沙盒。这次讨论不改变 R03 范围。
+
+[后续补充3/4：混合回显与插话]
+两问原始发送时间未提供，核对记录时刻2026-12-01T08:11:33+08:00；以下按实际顺序保留。
+
+[补充3用户原文]
+你这个回显支持跟我发送的内容混合显示吗？
+
+[AI实际可见答复／commentary原文]
+支持。目前同一个会话中，你发送的消息和助手回复会一起显示，并按对话顺序交错排列；独立日志也会记录双方内容以及任务、工具状态。
+
+本轮支持文本。Markdown 富排版、图片、附件和 Diff 等展示会在后续轮次补齐。我再核对一下连续发送、多个任务排队时，日志里的回复归属是否足够清楚。
+
+[补充4用户原文]
+比如插话
+
+[AI实际可见答复／commentary原文]
+比如你在回复生成时插话：**可以立即显示在聊天里，但当前会作为新任务排队，等上一条回复完成后再处理。** 它还不会把插话送入正在运行的任务、改变这次回复。
+
+“对当前任务追加指令”和“中断后重新提问”属于后续真实 Codex 接入及任务控制的范围；R03 目前支持的是插话显示和排队。
+
+[AI思考输出／可见分析摘要]
+只保存实际可见过程说明与可公开决策摘要，不含隐藏内部思维链。下列过程说明按先后列出；工具未提供各条独立发送时间，不伪造分钟级时刻。两次权限答复和两次插话答复已按补充项保留，上述不是原生模型内部思考。
+1. 我会开始 R03：沿用现有登录和会话，接通消息、任务状态、事件保存及两个独立回显视图。先核对任务卡、接口和当前分支，再实现明确标识的开发演示驱动；真实 Codex 接入仍按后续轮次推进。
+2. R03 的接口会沿用现有 Cookie、CSRF 和会话归属校验。消息和事件先持久化，再写独立日志、推送到前端；演示工具状态不会执行命令，生产模式会拒绝启用演示驱动。接下来补齐 WebSocket、消息和任务契约，再接工作台。
+3. R03 的后端消息、事件持久化和独立日志接口已接通，正在接入工作台和任务面板。关于权限，我会继续沿用普通账号运行主要服务和 Codex、最小特权 Broker 承担受限管理动作的方案；本轮不涉及 Linux 部署。
+4. 工作台已能发送演示消息，并显示任务队列、分段回复和可取消状态；日志视图通过单独接口读取实际的 `log.md`。接下来验证刷新恢复、重复发送、跨会话访问和 WebSocket 断线补传，并检查手机布局。
+5. 我会先把当前测试收尾，再结合现有 Broker 方案说明：安装时、日常运行时，以及管理员创建 Linux 用户时分别需要哪些权限。
+6. 当前自动验证通过：20 项 API/协议测试、13 项 Chrome 浏览器测试，以及完整构建。桌面和手机截图也已检查，消息、队列和独立日志显示正常。接下来整理验收和续作记录，保留人工验收、真实 Codex 与 Linux 隔离的未验证状态。
+7. 补充 WebSocket 过期身份测试时发现，测试夹具把整数时间戳字段写成了日期字符串，导致用例等待不结束；已停止该次运行。这是测试数据错误，我会修正并加入超时限制。同时补测日志游标失效后的恢复，确保重连时能从文件开头重新读取。
+8. 补测还发现一处异步时序问题：任务状态已写入数据库时，独立日志文件可能仍在刷新。日志接口会等待文件同步，测试现已按这个边界核对，不再用两次不同时间的读取作比较。最终构建和回归正在运行，失败尝试会一并保留。
+9. 最终验证通过：完整构建、22 项 API/协议测试、14 项 Chrome 场景均通过，新增的日志游标恢复也已验证。R03 将记录为工程完成、待人工验收；真实 Codex、Linux 权限和隔离验证仍未执行，主验收保持 0/42。
+10. 核对发现，连续插话时，原生回显按消息 ID 更新；但追加式日志需要在回复接续处再次标明任务归属，否则容易把上一条回复的后半段看成插话的回答。我会修正这个显示问题，并补一项交错记录测试；插话仍按新任务排队。
+11. 插话日志的归属修复已通过验证：上一条回复在插话后继续输出时，日志会重新标明它所属的任务。最终结果为 23 项 API、14 项 Chrome 测试通过。正在完成进度、验收、开发日志和完整问答记录，不再扩展本轮功能。
+
+[操作与测试记录]
+R03沿用已验证身份/属主/CSRF和双站，不恢复匿名预览。SQLite事务保存消息、任务、会话seq事件；固定确定性Adapter没有进程/文件/网络能力。每会话串行、最多8待执行，全局最多128、4个活动会话。ws无URL令牌，严格Host/Origin/Cookie、订阅属主/游标与每次登录有效性检查；单连接缓冲及连接数有界。日志串行落真实JSONL/log.md后广播，API按UTF-8字节读独立文件；快照与日志同样绑定sessionId。前端按消息ID更新、重连补传/快照对账，旧会话epoch守卫防止迟到数据串入。日志409游标失效从0恢复，窗口200消息/200任务及约百万字符日志有界；更早内容在服务端保留。生产明确拒绝demo，真实native字段仍空。
+
+实现文件：conversation-store/routes/log、event-socket、demo-runtime、development-demo-adapter及契约；工作台、ConversationDisplay、conversation Pinia及任务面板接入。schema1→2为追加迁移并实测保留身份/登录/设置/会话。未完成任务重启标SERVICE_RESTARTED，停止标SERVICE_STOPPED，不自动重跑。日志没有重复追加完成全文。插话作为新任务排队；新用户消息后，旧助手增量恢复时重新写带任务ID的标题，避免错误归属。真正steer/interrupt属于R18，未在此假实现。
+
+npm精确安装ws@8.23.1与@types/ws@8.18.2（MIT），安装时审计174包、0漏洞；既有策略阻止esbuild安装脚本，未放开任意脚本，随后实际完整构建成功。版本及API用法参考官方npm/ws、Node文档；没有修改官方Codex或全局安装。长python -c文本曾因Windows参数引号截断失败，改用UTF-8 PowerShell here-string通过stdin交给Python；后来把本轮文本换行恢复为原仓库LF，消除整文件噪声。
+
+最终源码全部构建/类型检查通过，23项API和14项Chrome通过；测试fixture、数据库、端口和产物隔离，不关闭用户服务，trace关闭，未归档认证头或密码。首次20/13通过；随后过期夹具误用ISO文本导致中止（退出1），修为整数0并设超时；再22项中21过1败的文件比较时序，改为先等日志API同步边界；修复后22/14通过。用户插话问题触发日志归属修复，最终23/14再全量通过。各次输出/JSON保留。一次CIM只读检查被沙箱拒绝，按工具权限重试，未发现旧API遗留进程。Vite私有路径403为预期拒绝，NO_COLOR提示不影响结果。没有需要建持续工单的未解决R03问题。
+
+Linux权限两次讨论：主要服务及每成员Codex按普通UID运行，Worker另有会话强隔离；安装者临时sudo；后续创建UID/目录属主/跨UID服务生命周期由已有设计的最小root Broker处理，Web管理员只是应用角色。此为现行方案说明，不是重大变更，没有执行Linux/SSH/账号创建、权限放宽或修改AGENTS/Readme。root组不等于有效UID0；静态capabilities与systemd模板需目标Ubuntu实测后确定。
+
+
+已运行命令：npm install --save-exact ws@8.23.1；npm install --save-dev --save-exact @types/ws@8.18.2；npm run typecheck；npm run build；npm run test:api；PowerShell $env:OHW_BROWSER_CHANNEL='chrome' 后 npm run test:e2e。最终构建输出build-final-output.txt，API输出api-final-output.txt（23/23、退出0），浏览器browser-report.json（14/14、退出0）；详见验收报告逐次记录。API初次20/20无独立文件，仅工具输出；中止及21/22失败文件没有覆盖。最终源码哈希在tested-source-sha256.json。截图通过view_image检查桌面原生/队列/独立日志和手机消息/抽屉。
+
+NOT_RUN：真实Codex/Schema采集、Linux UID/App Server/Worker/Broker和bwrap/seccomp、正式DNS/TLS、Office/文件、真机与万条长会话/24h观测。原生baseline=PENDING_VERIFICATION，Schema Hash=null。R03工程DONE/PASS，人工PENDING；3/50只是轮次计数，主验收0/42。R04未开始，等待用户授权。
+完整验收明细见doc/acceptance/20261201-R03-auto-消息任务与独立双回显.md。未写入root权限或Linux服务实现；使用普通文档记录已验证操作，AGENTS/Readme、计划定义不改。
+
+[AI正式回答原文]
+支持插话混合显示：你发送的新消息立即出现，正在生成的回复继续更新自己的消息块；日志按事件顺序追加并标明任务归属。
+
+**目前插话会排队，尚不会改变正在执行的任务。** 原生 steer/interrupt 按 R18 计划接入，并以实测能力为准。
+
+Linux 权限建议维持：安装者临时 sudo，Web、Codex、Worker 使用普通账号；后台创建 Linux 用户由最小 root Broker 代办，Web 管理员不获得 root 身份。若取消运行时特权入口，新增系统用户就需运维手动处理。[Ubuntu 用户管理说明](https://manpages.ubuntu.com/manpages/noble/man8/useradd.8.html)
+
+R03 已完成，完整构建、**23 项 API、14 项 Chrome 测试通过**；[验收记录](E:/Workspaces/github/Ltre/open-harness-web/doc/acceptance/20261201-R03-auto-消息任务与独立双回显.md)。人工验收待进行，真实 Codex/Linux 验证未执行。未暂存、提交、推送或操作分支。
+
+**Title**
+
+```text
+feat: 完成 R03 消息任务闭环与独立双回显
+```
+
+**Description**
+
+```text
+- 沿用双站身份和会话，新增 SQLite v2 消息/任务/事件存储、幂等发送、排队与取消、重启失败恢复。
+- 接通鉴权 WebSocket、会话事件游标补传、独立 JSONL/log.md 落盘、插话接续归属和 UTF-8 日志读取；工作台支持增量回显、历史恢复、任务面板和手机布局。
+- 新增明确标识的确定性开发演示 Adapter，生产入口拒绝启用演示；真实 Codex、Linux 用户管理及沙盒仍未实现或验证。
+- 完整构建、23 项 API/协议测试和 14 项 Chrome 场景通过；保存失败尝试、复验、截图、验收明细及日志问答，R03 工程 DONE/PASS，人工待验收。
+- 更新普通开发/测试说明及进度为 3/50 轮；42 项复合主验收仍为 NOT_RUN。AGENTS/Readme 与计划定义保持不变。
+- 未暂存、未提交、未推送、未操作分支；保留 dev/2612-s1 工作区供验收。
+```
+
+[本次已修改文件与增删行数]
+| 动作 | 仓库相对路径 | 新增 | 删除 |
+| --- | --- | ---: | ---: |
+| 修改/追加 | apps/gateway/src/app.ts | +15 | -2 |
+| 新增 | apps/gateway/src/conversation-log.ts | +96 | -0 |
+| 新增 | apps/gateway/src/conversation-routes.ts | +75 | -0 |
+| 新增 | apps/gateway/src/conversation-store.ts | +118 | -0 |
+| 新增 | apps/gateway/src/demo-runtime.ts | +52 | -0 |
+| 新增 | apps/gateway/src/development-demo-adapter.ts | +20 | -0 |
+| 新增 | apps/gateway/src/event-socket.ts | +85 | -0 |
+| 修改/追加 | apps/gateway/src/index.ts | +1 | -1 |
+| 修改/追加 | apps/gateway/src/store.ts | +20 | -2 |
+| 新增 | apps/web/src/components/ConversationDisplay.vue | +34 | -0 |
+| 修改/追加 | apps/web/src/components/ResourcePanel.vue | +16 | -4 |
+| 新增 | apps/web/src/stores/conversation.ts | +140 | -0 |
+| 修改/追加 | apps/web/src/views/WorkbenchView.vue | +18 | -16 |
+| 修改/追加 | apps/web/vite.config.ts | +1 | -1 |
+| 新增 | doc/acceptance/20261201-R03-auto-消息任务与独立双回显.md | +46 | -0 |
+| 修改/追加 | doc/dev-log/dev-20261201.md | +109 | -0 |
+| 新增 | doc/dev-progress/R03.md | +115 | -0 |
+| 修改/追加 | doc/dev-progress/acceptance.md | +14 | -8 |
+| 修改/追加 | doc/dev-progress/status.md | +13 | -13 |
+| 修改/追加 | doc/development.md | +51 | -20 |
+| 修改/追加 | package-lock.json | +34 | -1 |
+| 修改/追加 | package.json | +3 | -1 |
+| 新增 | packages/contracts/src/conversation.ts | +23 | -0 |
+| 修改/追加 | packages/contracts/src/index.ts | +4 | -1 |
+| 修改/追加 | packages/ui/src/styles.css | +25 | -0 |
+| 修改/追加 | prompt/QA-log/QA-20261201.clog | +214 | -0 |
+| 修改/追加 | scripts/dev.mjs | +1 | -1 |
+| 修改/追加 | test/README.md | +11 | -10 |
+| 新增 | test/contract/conversation.test.ts | +238 | -0 |
+| 修改/追加 | test/e2e/workbench.spec.ts | +97 | -10 |
+| 新增 | test/evidence/20261201/R03/admin-setup-desktop.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/api-attempt2-output.txt | +63 | -0 |
+| 新增 | test/evidence/20261201/R03/api-before-interjection-output.txt | +30 | -0 |
+| 新增 | test/evidence/20261201/R03/api-final-output.txt | +31 | -0 |
+| 新增 | test/evidence/20261201/R03/api-output.txt | +10 | -0 |
+| 新增 | test/evidence/20261201/R03/browser-before-interjection-report.json | +592 | -0 |
+| 新增 | test/evidence/20261201/R03/browser-initial-report.json | +558 | -0 |
+| 新增 | test/evidence/20261201/R03/browser-report.json | +592 | -0 |
+| 新增 | test/evidence/20261201/R03/build-before-interjection-output.txt | +35 | -0 |
+| 新增 | test/evidence/20261201/R03/build-final-output.txt | +35 | -0 |
+| 新增 | test/evidence/20261201/R03/build-output.txt | +35 | -0 |
+| 新增 | test/evidence/20261201/R03/checks.json | +80 | -0 |
+| 新增 | test/evidence/20261201/R03/member-dark.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/member-mobile-tasks.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/member-mobile.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/member-sessions-desktop.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/r03-independent-log.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/r03-mobile-completed-task.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/r03-mobile-messages.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/r03-native-desktop.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/r03-tasks-completed.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/r03-visible-queue.png | N/A（二进制） | N/A（二进制） |
+| 新增 | test/evidence/20261201/R03/tested-source-sha256.json | +62 | -0 |
+| 修改/追加 | test/helpers/e2e-server.ts | +4 | -4 |
+| 修改/追加 | test/playwright.config.ts | +2 | -2 |
+
+基线：本轮开始135份已跟踪文件快照；未跟踪文件起始为无。忽略node_modules/dist/.local/test/.runtime及临时artifacts，不把构建产物或私有数据混入Git变更。二进制标N/A；统计含QA、日志和进度自引用。保留此前QA/日志字节前缀。
+
+[可复制Git文本]
+**Title**
+
+```text
+feat: 完成 R03 消息任务闭环与独立双回显
+```
+
+**Description**
+
+```text
+- 沿用双站身份和会话，新增 SQLite v2 消息/任务/事件存储、幂等发送、排队与取消、重启失败恢复。
+- 接通鉴权 WebSocket、会话事件游标补传、独立 JSONL/log.md 落盘、插话接续归属和 UTF-8 日志读取；工作台支持增量回显、历史恢复、任务面板和手机布局。
+- 新增明确标识的确定性开发演示 Adapter，生产入口拒绝启用演示；真实 Codex、Linux 用户管理及沙盒仍未实现或验证。
+- 完整构建、23 项 API/协议测试和 14 项 Chrome 场景通过；保存失败尝试、复验、截图、验收明细及日志问答，R03 工程 DONE/PASS，人工待验收。
+- 更新普通开发/测试说明及进度为 3/50 轮；42 项复合主验收仍为 NOT_RUN。AGENTS/Readme 与计划定义保持不变。
+- 未暂存、未提交、未推送、未操作分支；保留 dev/2612-s1 工作区供验收。
+```
+
+[收尾]
+未暂存、未提交、未推送、未擅自操作分支。R03工程DONE/PASS，人工PENDING；R04未开始。
+==================== END DEV-20261201-R03 ====================

@@ -11,7 +11,7 @@ const origin = (site === 'admin' ? process.env.OHW_ADMIN_ORIGIN : process.env.OH
   ?? `http://127.0.0.1:${mode === 'development' ? site === 'admin' ? process.env.OHW_ADMIN_WEB_PORT ?? 5175 : process.env.OHW_WEB_PORT ?? 5173 : port}`
 const webRoot = mode === 'production' ? resolve('dist', site === 'admin' ? 'admin' : 'web') : undefined
 if (webRoot) await access(resolve(webRoot, 'index.html'))
-const app = await buildApp({ mode, site, origin, dbPath: resolve(process.env.OHW_DB_PATH ?? '.local/platform.sqlite'), webRoot, logger: true })
+const app = await buildApp({ mode, site, origin, dbPath: resolve(process.env.OHW_DB_PATH ?? '.local/platform.sqlite'), demoEnabled: process.env.OHW_DEMO_ENABLED === '1', webRoot, logger: true })
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => { void app.close() })
 try { await app.listen({ port, host: '127.0.0.1' }) }
 catch { app.log.error('Gateway startup failed; check configured ports and build output'); await app.close(); process.exitCode = 1 }

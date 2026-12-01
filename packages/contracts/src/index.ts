@@ -8,7 +8,8 @@ export interface BootstrapResponse {
   user: WebUser | null
   csrfToken: string | null
   native: { connected: false; baselineStatus: 'PENDING_VERIFICATION' }
-  capabilities: { login: boolean; sessions: boolean; messaging: false; files: false; tasks: false; administration: boolean }
+  execution: { driver: 'development-demo' | 'none'; demoEnabled: boolean }
+  capabilities: { login: boolean; sessions: boolean; messaging: boolean; files: false; tasks: boolean; administration: boolean }
 }
 export interface WebSession {
   id: string; title: string; status: 'pending_native'; harness: 'codex'
@@ -21,3 +22,5 @@ export interface ConversationEvent {
   schemaVersion: 1; eventId: string; sessionId: string; seq: number
   taskId: string | null; type: string; payload: Record<string, unknown>
 }
+
+export type { ChatMessage, ConversationTask, PlatformEvent, ConversationSnapshot, SessionLog } from './conversation.js'

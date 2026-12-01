@@ -1,0 +1,63 @@
+✔ R03 sends through authenticated demo driver, persists monotonic events and truthful native fields (2004.9648ms)
+✔ message retry is idempotent and schema, origin, CSRF and ownership reject forged requests (1145.8996ms)
+✔ queue is visible, bounded and cancellable with no additional deltas after cancel (2231.5593ms)
+✔ separate sessions retain distinct histories, including another member session (2313.5889ms)
+✖ log endpoint reads the independent file with valid byte offsets and escaped Markdown (2065.4548ms)
+✔ UTF-8 log paging never splits multibyte characters (2003.9977ms)
+✔ SQLite and log recovery retain completed messages and fail abandoned tasks explicitly (730.7891ms)
+✔ production refuses demo and disabled demo rejects task creation without writing messages (2568.9447ms)
+✔ WebSocket requires same-origin login, replays exact session seq and closes on logout (2104.7538ms)
+✔ a real schema-1 database migrates additively without changing R02 identities, sessions or settings (40.6943ms)
+✔ WebSocket rejects malformed/future subscriptions and rechecks expired or disabled identities (3676.9473ms)
+✔ R02 public health and setup state are real and never create default identities (498.6125ms)
+✔ passwords have independent salts, strong verification and never echo in login responses (2716.1812ms)
+✔ authenticated create/list/open persists two native-pending sessions and rejects owner/UID injection (1975.243ms)
+✔ other members and renamed/copied cookies cannot read sessions or gain admin identity (3893.9181ms)
+✔ Host, exact Origin and CSRF gates reject cross-site mutation, missing/forged tokens and arbitrary RPC (1907.6308ms)
+✔ logout, rotation, expiry and disabled accounts invalidate server-side sessions (3718.1175ms)
+✔ admin initialization is one-time, settings persist with revision/lock protection and production cookies are host-only (3181.5406ms)
+✔ persistent login limits survive reopening; wrong passwords never create cookies (4329.911ms)
+✔ SQLite WAL data and auth survive full store/app restart; future schema is never silently downgraded (1953.2439ms)
+✔ both built sites have working deep links and never expose the other program, missing assets, sources or DB (1367.5516ms)
+✔ malformed/oversized requests and schema errors are sanitized and baseline remains unverified (1319.9178ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27228.0879
+
+✖ failing tests:
+
+test at test\contract\conversation.test.ts:91:1
+✖ log endpoint reads the independent file with valid byte offsets and escaped Markdown (2065.4548ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  ... Skipped lines
+  
+    '# 会话日志\n' +
+      '\n' +
+      '> 开发演示，未连接真实 Codex；不执行命令或读取文件。\n' +
+      '\n' +
+      '\n' +
+  ...
+      '\n' +
+  +   '> 演示工具状态：completed；未执行命令或读取文件。\n' +
+  +   '\n' +
+  +   '\n' +
+  +   '> 演示任务：completed\n'
+  -   '> 演示工具状态：completed；未执行命令或读取文件。\n'
+  
+      at TestContext.<anonymous> (E:\Workspaces\github\Ltre\open-harness-web\test\contract\conversation.test.ts:97:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# 会话日志\n\n> 开发演示，未连接真实 Codex；不执行命令或读取文件。\n\n\n## 用户\n\n你好 \\<script\\> \\*sample\\* 😀\n\n## 助手（开发演示）\n\n\n\n> 演示任务：queued\n\n\n> 演示任务：running\n\n\n> 演示工具状态：running；未执行命令或读取文件。\n开发演示回复：已收到“你好 \\<script\\> \\*sample\\* 😀”。\n这是确定性的演示数据，未调用真实 Codex，也未执行任何工具。\n\n> 演示工具状态：completed；未执行命令或读取文件。\n\n\n> 演示任务：completed\n',
+    expected: '# 会话日志\n\n> 开发演示，未连接真实 Codex；不执行命令或读取文件。\n\n\n## 用户\n\n你好 \\<script\\> \\*sample\\* 😀\n\n## 助手（开发演示）\n\n\n\n> 演示任务：queued\n\n\n> 演示任务：running\n\n\n> 演示工具状态：running；未执行命令或读取文件。\n开发演示回复：已收到“你好 \\<script\\> \\*sample\\* 😀”。\n这是确定性的演示数据，未调用真实 Codex，也未执行任何工具。\n\n> 演示工具状态：completed；未执行命令或读取文件。\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
